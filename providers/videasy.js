@@ -1,16 +1,689 @@
-const _0xa7424a=_0x4a66;(function(_0x589b66,_0x59d20c){const _0x4878ef={_0x38b690:0x1f7,_0x4e863a:0x1ce,_0x30b9de:0x201,_0x455218:0x1e4,_0x59bb01:0x1c3,_0x4d4d1a:0x1f6},_0x301657=_0x4a66,_0x375cd2=_0x589b66();while(!![]){try{const _0x5c5cc4=parseInt(_0x301657(_0x4878ef._0x38b690))/0x1+-parseInt(_0x301657(_0x4878ef._0x4e863a))/0x2*(parseInt(_0x301657(_0x4878ef._0x30b9de))/0x3)+-parseInt(_0x301657(0x1ff))/0x4+-parseInt(_0x301657(0x1c0))/0x5*(-parseInt(_0x301657(0x20e))/0x6)+parseInt(_0x301657(0x212))/0x7+parseInt(_0x301657(0x21f))/0x8*(parseInt(_0x301657(_0x4878ef._0x455218))/0x9)+parseInt(_0x301657(_0x4878ef._0x59bb01))/0xa*(-parseInt(_0x301657(_0x4878ef._0x4d4d1a))/0xb);if(_0x5c5cc4===_0x59d20c)break;else _0x375cd2['push'](_0x375cd2['shift']());}catch(_0x21e459){_0x375cd2['push'](_0x375cd2['shift']());}}}(_0x429a,0x97807));var __async=(_0xd0c07d,_0x340765,_0x2fa615)=>{return new Promise((_0x5f3661,_0x15e11c)=>{const _0x119019=_0x4a66;var _0x24bf8e=_0x52b38a=>{const _0x267aa3=_0x4a66;try{_0x27eb35(_0x2fa615[_0x267aa3(0x1f5)](_0x52b38a));}catch(_0x275c10){_0x15e11c(_0x275c10);}},_0x3d784d=_0x436a1f=>{try{_0x27eb35(_0x2fa615['throw'](_0x436a1f));}catch(_0x5dca38){_0x15e11c(_0x5dca38);}},_0x27eb35=_0x516626=>_0x516626[_0x119019(0x1c5)]?_0x5f3661(_0x516626[_0x119019(0x1ed)]):Promise[_0x119019(0x1c1)](_0x516626[_0x119019(0x1ed)])[_0x119019(0x1c7)](_0x24bf8e,_0x3d784d);_0x27eb35((_0x2fa615=_0x2fa615['apply'](_0xd0c07d,_0x340765))[_0x119019(0x1f5)]());});},TMDB_API_KEY=_0xa7424a(0x213),TMDB_BASE_URL=_0xa7424a(0x211),WINGS_API_BASE=_0xa7424a(0x1c4),USER_AGENT=_0xa7424a(0x20d),REQUEST_HEADERS={'User-Agent':USER_AGENT,'Accept':_0xa7424a(0x1eb),'Origin':_0xa7424a(0x224),'Referer':_0xa7424a(0x220),'Cache-Control':'no-cache,\x20no-store,\x20must-revalidate','Pragma':'no-cache','Expires':'0'},SERVERS={'Hydrogen':{'path':_0xa7424a(0x223)},'Titanium':{'path':_0xa7424a(0x208)},'Oxygen':{'path':_0xa7424a(0x1ef)},'Lithium':{'path':'downloader2/sources-with-title'},'Krypton':{'path':_0xa7424a(0x1d9)},'Carbon':{'path':_0xa7424a(0x1f1)},'Aluminium':{'path':'lamovie/sources-with-title'},'Nitrogen':{'path':_0xa7424a(0x21b)},'Neon':{'path':'superflix/sources-with-title'},'Helium':{'path':_0xa7424a(0x1e1)}},jl=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174],Tf=[0x67452301,0xefcdab89,0x98badcfe,0x10325476],Js=0x3d,_f=0x8,ms=0x9e3779b9,Ys=[0x6d,0x76,0x6d,0x31],Sf=_0x37e181=>(_0x37e181*(_0x37e181+0x1)&0x1)===0x0,bf=_0x391c9f=>(_0x391c9f*(_0x391c9f+0x1)&0x1)===0x1;function ui(_0x55d008){const _0x59f141=_0xa7424a;return _0x55d008>>>=0x0,_0x55d008^=_0x55d008>>>0x10,_0x55d008=Math['imul'](_0x55d008,0x85ebca6b)>>>0x0,_0x55d008^=_0x55d008>>>0xd,_0x55d008=Math[_0x59f141(0x221)](_0x55d008,0xc2b2ae35)>>>0x0,_0x55d008^=_0x55d008>>>0x10,_0x55d008>>>0x0;}function ps(_0x347f79,_0x7edf3f){return _0x347f79>>>=0x0,_0x7edf3f&=0x1f,_0x7edf3f===0x0?_0x347f79>>>0x0:(_0x347f79<<_0x7edf3f|_0x347f79>>>0x20-_0x7edf3f)>>>0x0;}function If(_0x1f22c0){const _0x287fb3={_0x298dcc:0x221,_0x363fe6:0x1fe},_0x7e3be0=_0xa7424a;let _0xe6f21=Tf[0x0]>>>0x0;for(let _0x271667=0x0;_0x271667<_0x1f22c0['length'];_0x271667++){_0xe6f21=ps((_0xe6f21^Math[_0x7e3be0(_0x287fb3._0x298dcc)](_0x1f22c0[_0x7e3be0(_0x287fb3._0x363fe6)](_0x271667),jl[_0x271667&0xf]))>>>0x0,0x5);}return ui(_0xe6f21);}function Af(_0x343e78){const _0x1e8b40=_0xa7424a,_0x462795=new Array(0x100);for(let _0x2202f5=0x0;_0x2202f5<0x100;_0x2202f5++)_0x462795[_0x2202f5]=_0x2202f5;let _0x3654f8=0x0;for(let _0x1593a5=0x0;_0x1593a5<0x100;_0x1593a5++){_0x3654f8=_0x3654f8+_0x462795[_0x1593a5]+_0x343e78[_0x1e8b40(0x1fe)](_0x1593a5%_0x343e78[_0x1e8b40(0x1bf)])&0xff;const _0x393c75=_0x462795[_0x1593a5];_0x462795[_0x1593a5]=_0x462795[_0x3654f8],_0x462795[_0x3654f8]=_0x393c75;}return _0x462795;}function wf(_0x302fd9){const _0x3063e2={_0x324930:0x221},_0x58f133=_0xa7424a;let _0x37b6da=0x811c9dc5;for(let _0x4f989f=0x0;_0x4f989f<_0x302fd9['length'];_0x4f989f++){_0x37b6da=Math[_0x58f133(_0x3063e2._0x324930)](_0x37b6da^_0x302fd9['charCodeAt'](_0x4f989f),0x1000193)>>>0x0;}return ui(_0x37b6da);}function vf(_0xc8001c,_0x4b2aa1,_0x41cdd8){return((_0xc8001c^_0x4b2aa1)>>>0x0|(_0xc8001c&_0x4b2aa1&_0x41cdd8)>>>0x0)>>>0x0;}function Nf(_0x631558,_0x42b3cc){if(bf(_0x631558['length']))return{'S':Af(_0x631558),'acc':If(_0x631558)};const _0x2cbc01=new Array(Js);let _0x2bb9da=ui(wf(_0x631558)^ui(_0x42b3cc>>>0x0^ms))>>>0x0;for(let _0xfb5e8d=0x0;_0xfb5e8d<_f;_0xfb5e8d++){if(Sf(_0xfb5e8d)){const _0x1a78ae=_0x2bb9da%Js;_0x2bb9da=ps(_0x2bb9da+ms>>>0x0,0x7+(_0xfb5e8d&0x7)),_0x2cbc01[_0x1a78ae]=(_0x2bb9da^ui(_0x2bb9da))>>>0x0,_0x2bb9da=ui(_0x2bb9da+_0x1a78ae>>>0x0);}else _0x2cbc01[_0xfb5e8d]=jl[_0xfb5e8d&0xf];}return{'S':_0x2cbc01,'acc':ui(_0x2bb9da^0xa5a5a5a5)>>>0x0};}function Rf(_0xea83ed,_0x405e02){const _0xf4349d={_0x24af3b:0x203},_0x11d34e=_0xa7424a,_0x15d800=_0xea83ed['S'];let _0x4ac929=_0xea83ed[_0x11d34e(_0xf4349d._0x24af3b)];const _0x1a9656=_0x4ac929%Js,_0x188ab4=0x0-+(_0x1a9656 in _0x15d800),_0x1d77d1=_0x15d800[_0x1a9656]>>>0x0,_0x3b743f=Math['imul'](ms,_0x405e02+0x1)>>>0x0;let _0x57c0b2=vf(_0x4ac929,(_0x1d77d1^_0x3b743f)>>>0x0,_0x188ab4);return _0x57c0b2=(ps(_0x57c0b2+_0x4ac929>>>0x0,_0x1a9656&0x1f)^ps(_0x4ac929,Math['imul'](_0x1a9656,0x7)&0x1f))>>>0x0,_0x4ac929=ui(_0x57c0b2+ms>>>0x0),_0x15d800[_0x1a9656]=_0x4ac929>>>0x0,_0xea83ed['acc']=_0x4ac929,_0x4ac929>>>0x0;}function Cf(_0x121578,_0x2c5249,_0x17eb78){const _0x3ddc8a=Nf(_0x121578,_0x2c5249),_0x442b0e=new Uint8Array(_0x17eb78);let _0x396470=0x0;for(let _0x2f7e65=0x0;_0x2f7e65<_0x17eb78;){const _0x402e74=Rf(_0x3ddc8a,_0x396470++);_0x442b0e[_0x2f7e65++]=_0x402e74&0xff,_0x2f7e65<_0x17eb78&&(_0x442b0e[_0x2f7e65++]=_0x402e74>>>0x8&0xff),_0x2f7e65<_0x17eb78&&(_0x442b0e[_0x2f7e65++]=_0x402e74>>>0x10&0xff),_0x2f7e65<_0x17eb78&&(_0x442b0e[_0x2f7e65++]=_0x402e74>>>0x18&0xff);}return _0x442b0e;}function decodeBase64(_0x110a95){const _0x4e0652={_0x2dac4a:0x222,_0x51522a:0x227},_0x1233dc=_0xa7424a,_0x470eb7='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',_0x2666c3=_0x110a95[_0x1233dc(_0x4e0652._0x2dac4a)](/-/g,'+')[_0x1233dc(0x222)](/_/g,'/')[_0x1233dc(0x222)](/=+$/,''),_0x202116=_0x2666c3['length'],_0x2bfde0=new Uint8Array(Math['floor'](_0x202116*0.75));let _0x5ac383=0x0;for(let _0x38cd70=0x0;_0x38cd70<_0x202116;_0x38cd70+=0x4){const _0xce8190=_0x470eb7[_0x1233dc(0x227)](_0x2666c3[_0x38cd70]),_0x245cc4=_0x470eb7[_0x1233dc(_0x4e0652._0x51522a)](_0x2666c3[_0x38cd70+0x1]||'A'),_0x4163a0=_0x470eb7['indexOf'](_0x2666c3[_0x38cd70+0x2]||'A'),_0x33022f=_0x470eb7[_0x1233dc(0x227)](_0x2666c3[_0x38cd70+0x3]||'A');_0x2bfde0[_0x5ac383++]=_0xce8190<<0x2|_0x245cc4>>0x4;if(_0x38cd70+0x2<_0x202116)_0x2bfde0[_0x5ac383++]=(_0x245cc4&0xf)<<0x4|_0x4163a0>>0x2;if(_0x38cd70+0x3<_0x202116)_0x2bfde0[_0x5ac383++]=(_0x4163a0&0x3)<<0x6|_0x33022f;}return _0x2bfde0;}function xf(_0x158e23){return decodeBase64(_0x158e23);}function decryptWingsDatabase(_0x122b4d,_0x55054e,_0x55103e){const _0x5942c9={_0x5b2ddf:0x1bf,_0x3d5209:0x1e8},_0x48f50b=_0xa7424a,_0x450fdb=xf(_0x122b4d),_0x5ae58b=Cf(_0x55054e,_0x55103e,_0x450fdb['length']);for(let _0x29cd02=0x0;_0x29cd02<_0x450fdb[_0x48f50b(0x1bf)];_0x29cd02++)_0x450fdb[_0x29cd02]^=_0x5ae58b[_0x29cd02];for(let _0x2d4c0d=0x0;_0x2d4c0d<Ys[_0x48f50b(_0x5942c9._0x5b2ddf)];_0x2d4c0d++){if(_0x450fdb[_0x2d4c0d]!==Ys[_0x2d4c0d])throw new Error('decrypt\x20failed:\x20bad\x20seed\x20or\x20tampered\x20payload');}let _0x5eaced='';const _0x4ae975=_0x450fdb['subarray'](Ys['length']);for(let _0x339204=0x0;_0x339204<_0x4ae975['length'];){const _0x677c7e=_0x4ae975[_0x339204++];if(_0x677c7e<0x80)_0x5eaced+=String[_0x48f50b(_0x5942c9._0x3d5209)](_0x677c7e);else{if(_0x677c7e>0xbf&&_0x677c7e<0xe0)_0x5eaced+=String['fromCharCode']((_0x677c7e&0x1f)<<0x6|_0x4ae975[_0x339204++]&0x3f);else _0x677c7e>0xdf&&_0x677c7e<0xf0?_0x5eaced+=String['fromCharCode']((_0x677c7e&0xf)<<0xc|(_0x4ae975[_0x339204++]&0x3f)<<0x6|_0x4ae975[_0x339204++]&0x3f):_0x5eaced+=String['fromCharCode']((_0x677c7e&0x7)<<0x12|(_0x4ae975[_0x339204++]&0x3f)<<0xc|(_0x4ae975[_0x339204++]&0x3f)<<0x6|_0x4ae975[_0x339204++]&0x3f);}}return _0x5eaced;}function fetchMediaDetails(_0x5c8a2b,_0x4694a3,_0x3947bd,_0x42bb6e){const _0x4dd6a5={_0x5865a6:0x20f,_0x470cf7:0x222,_0x59c357:0x1c8,_0x2fb6e1:0x1f8,_0x372a14:0x206,_0x7fdfa2:0x1d8,_0x300906:0x1d7,_0x570a71:0x202,_0x2888fe:0x1e2};return __async(this,null,function*(){const _0x14b013=_0x4a66;var _0x2e90ea;let _0x821299=_0x4694a3==='tv'?_0x14b013(_0x4dd6a5._0x5865a6):'90\x20min';try{const _0x15806e=_0x4694a3==='tv'?'tv':'movie',_0x2b71a6=String(_0x5c8a2b)[_0x14b013(_0x4dd6a5._0x470cf7)](/\D/g,''),_0x5d776e=TMDB_BASE_URL+'/'+_0x15806e+'/'+_0x2b71a6+_0x14b013(_0x4dd6a5._0x59c357)+TMDB_API_KEY+_0x14b013(_0x4dd6a5._0x2fb6e1),_0x2fbf32=yield fetch(_0x5d776e,{'headers':{'User-Agent':REQUEST_HEADERS['User-Agent'],'Accept':_0x14b013(0x1fa)}});if(!_0x2fbf32['ok'])throw new Error(_0x14b013(_0x4dd6a5._0x372a14)+_0x2fbf32['status']);const _0x12de86=yield _0x2fbf32['json']();let _0x4cebc4=_0x821299;if(_0x4694a3===_0x14b013(0x1f9)&&_0x12de86['runtime'])_0x4cebc4=_0x12de86['runtime']+_0x14b013(0x21d);else{if(_0x4694a3==='tv'&&_0x3947bd!=null&&_0x42bb6e!=null){const _0x6695aa=TMDB_BASE_URL+'/tv/'+_0x2b71a6+_0x14b013(0x1f3)+_0x3947bd+'/episode/'+_0x42bb6e+'?api_key='+TMDB_API_KEY,_0x538a32=yield fetch(_0x6695aa);if(_0x538a32['ok']){const _0x4fbdb1=yield _0x538a32[_0x14b013(0x204)]();if(_0x4fbdb1&&_0x4fbdb1['runtime'])_0x4cebc4=_0x4fbdb1[_0x14b013(_0x4dd6a5._0x7fdfa2)]+_0x14b013(0x21d);else _0x12de86[_0x14b013(0x1d7)]&&_0x12de86[_0x14b013(_0x4dd6a5._0x300906)][_0x14b013(0x1bf)]>0x0&&(_0x4cebc4=_0x12de86['episode_run_time'][0x0]+'\x20min');}}}return{'title':_0x4694a3==='tv'?_0x12de86[_0x14b013(0x215)]:_0x12de86['title'],'year':(_0x4694a3==='tv'?_0x12de86['first_air_date']:_0x12de86[_0x14b013(_0x4dd6a5._0x570a71)]||'')[_0x14b013(_0x4dd6a5._0x2888fe)](0x0,0x4),'imdbId':((_0x2e90ea=_0x12de86['external_ids'])==null?void 0x0:_0x2e90ea['imdb_id'])||null,'mediaType':_0x4694a3,'duration':_0x4cebc4};}catch(_0xd5dfc6){return console['error']('[VidEasy]\x20TMDB\x20details\x20fetch\x20error:\x20'+_0xd5dfc6['message']),{'title':_0x4694a3==='tv'?_0x14b013(0x1d0):'Unknown\x20Movie','year':'N/A','imdbId':null,'mediaType':_0x4694a3,'duration':_0x821299};}});}function _0x4a66(_0x4f41e2,_0x418fb1){_0x4f41e2=_0x4f41e2-0x1be;const _0x429a76=_0x429a();let _0x4a6607=_0x429a76[_0x4f41e2];if(_0x4a66['TDSDIZ']===undefined){var _0x546b1b=function(_0x458c00){const _0x764488='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0xd0c07d='',_0x340765='';for(let _0x2fa615=0x0,_0x5f3661,_0x15e11c,_0x24bf8e=0x0;_0x15e11c=_0x458c00['charAt'](_0x24bf8e++);~_0x15e11c&&(_0x5f3661=_0x2fa615%0x4?_0x5f3661*0x40+_0x15e11c:_0x15e11c,_0x2fa615++%0x4)?_0xd0c07d+=String['fromCharCode'](0xff&_0x5f3661>>(-0x2*_0x2fa615&0x6)):0x0){_0x15e11c=_0x764488['indexOf'](_0x15e11c);}for(let _0x3d784d=0x0,_0x27eb35=_0xd0c07d['length'];_0x3d784d<_0x27eb35;_0x3d784d++){_0x340765+='%'+('00'+_0xd0c07d['charCodeAt'](_0x3d784d)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x340765);};_0x4a66['sGoAhR']=_0x546b1b,_0x4a66['YDcjRA']={},_0x4a66['TDSDIZ']=!![];}const _0x154d35=_0x429a76[0x0],_0xf0f180=_0x4f41e2+_0x154d35,_0x372f30=_0x4a66['YDcjRA'][_0xf0f180];return!_0x372f30?(_0x4a6607=_0x4a66['sGoAhR'](_0x4a6607),_0x4a66['YDcjRA'][_0xf0f180]=_0x4a6607):_0x4a6607=_0x372f30,_0x4a6607;}function getLangCode(_0x1c41f4){const _0x1035f1={_0x312150:0x1e9},_0x125771=_0xa7424a;if(!_0x1c41f4)return'en';const _0x4718de={'english':'en','spanish':'es','french':'fr','german':'de','italian':'it','portuguese':'pt','portuguese\x20(br)':'pt-br','arabic':'ar','japanese':'ja','korean':'ko','tamil':'ta','telugu':'te','malayalam':'ml','kannada':'kn','hindi':'hi','polish':'pl','greek':'el','croatian':'hr','ukrainian':'uk','lithuanian':'lt','thai':'th','estonian':'et','czech':'cs','zh-tw':_0x125771(0x1d2),'bokmål':'no','dutch':'nl','indonesian':'id','sinhala':'si','swedish':'sv','romanian':'ro','malay':'ms','persian':'fa','slovak':'sk','bulgarian':'bg','turkish':'tr','danish':'da','hebrew':'he','serbian':'sr','vietnamese':'vi','hungarian':'hu','icelandic':'is','albanian':'sq','bosnian':'bs','slovenian':'sl','bengali':'bn','macedonian':'mk'};return _0x4718de[_0x1c41f4[_0x125771(0x1e6)]()[_0x125771(_0x1035f1._0x312150)]()]||'en';}function formatStreamsForNuvio(_0x3fc9fd,_0x15041e,_0x35c64d,_0x515578,_0x1cd419){const _0x3a35d5={_0x26297e:0x1dc,_0x136f9b:0x1db},_0x11abbe={_0x4aad31:0x21a,_0x5219db:0x222,_0x466535:0x210,_0x4240ec:0x229,_0x16fab3:0x200,_0x21b3fe:0x1d4,_0x496661:0x1da,_0x1276cf:0x214,_0x2f48a6:0x219,_0x3fd1d6:0x1df,_0x2c58a6:0x209,_0xa8a3c:0x200,_0x1de014:0x207,_0x5bb290:0x200,_0x48b6a6:0x1ee,_0x1fe6da:0x216,_0x2a0df1:0x1fc,_0x1b73b4:0x1c6,_0x5a2ae2:0x1c2,_0x4afbe1:0x20b},_0x1a87a3=_0xa7424a;try{const _0x5abbc2=JSON['parse'](_0x3fc9fd);if(!_0x5abbc2||typeof _0x5abbc2!=='object')return[];const _0x32061f={'Referer':'https://www.vidking.net/','Origin':'https://www.vidking.net','User-Agent':USER_AGENT},_0x4282e5=(_0x5abbc2['subtitles']||[])[_0x1a87a3(0x1de)](_0x59e79b=>({'url':_0x59e79b['url'],'language':getLangCode(_0x59e79b['language']||_0x59e79b['lang']),'name':_0x59e79b[_0x1a87a3(0x1fd)]||_0x59e79b['lang']||'English','headers':_0x32061f})),_0x2a4d52={'Carbon':'💎','Helium':'🎈','Lithium':'🔋','Oxygen':'💨','Krypton':'🦸','Titanium':'🛡️','Hydrogen':'💧','Nitrogen':'🌿','Neon':'💡','Aluminium':'💿'},_0x18ccdd=_0x2a4d52[_0x15041e]||'🎬',_0x4273d5={'Hydrogen':'CDN','Titanium':_0x1a87a3(0x217),'Oxygen':'Neon2','Lithium':_0x1a87a3(0x205),'Krypton':'YM','Carbon':'MB-Flix','Aluminium':'LaMovie','Nitrogen':_0x1a87a3(0x1d3),'Neon':'SuperFlix','Helium':'1Movies'},_0x2840da=_0x4273d5[_0x15041e]||_0x15041e,_0x42db41=[];return(_0x5abbc2['sources']||[])['forEach'](_0x255fe5=>{const _0x5c4c28=_0x1a87a3;if(!_0x255fe5['url'])return;let _0x23cb3c=_0x255fe5[_0x5c4c28(_0x11abbe._0x4aad31)]||'1080p',_0x2ab764=_0x23cb3c[_0x5c4c28(_0x11abbe._0x5219db)](/\s*server\s*2\s*$/gi,'')['trim']();_0x15041e===_0x5c4c28(_0x11abbe._0x466535)&&(_0x2ab764=_0x5c4c28(0x1d5));let _0x102aff=_0x2ab764['toLowerCase'](),_0x4dd8b6='⚡\x20'+_0x2ab764;if(_0x102aff[_0x5c4c28(0x200)](_0x5c4c28(_0x11abbe._0x4240ec))||_0x102aff[_0x5c4c28(_0x11abbe._0x16fab3)]('4k'))_0x4dd8b6=_0x5c4c28(0x20a);else{if(_0x102aff[_0x5c4c28(0x200)]('1080'))_0x4dd8b6='🔥\x201080p';else{if(_0x102aff['includes']('720'))_0x4dd8b6=_0x5c4c28(_0x11abbe._0x21b3fe);else _0x102aff==='auto'&&(_0x4dd8b6=_0x5c4c28(_0x11abbe._0x496661));}}let _0x4c1264='Original\x20Audio',_0x16acb9=_0x5c4c28(0x1c9);if(_0x15041e===_0x5c4c28(_0x11abbe._0x1276cf)||_0x15041e==='Krypton')_0x4c1264='Original\x20Audio',_0x16acb9='🌍\x20Original\x20Audio';else{if(_0x15041e==='Oxygen')_0x4c1264=_0x5c4c28(0x1f4),_0x16acb9=_0x5c4c28(0x218);else{if(_0x15041e==='Aluminium')_0x4c1264='Dual-Audio',_0x16acb9=_0x5c4c28(_0x11abbe._0x2f48a6);else{if(_0x15041e===_0x5c4c28(_0x11abbe._0x3fd1d6)){const _0x5193be=(_0x255fe5[_0x5c4c28(_0x11abbe._0x2c58a6)]||'')['toLowerCase']();_0x5193be[_0x5c4c28(0x200)]('bengali')||_0x5193be[_0x5c4c28(_0x11abbe._0xa8a3c)](_0x5c4c28(_0x11abbe._0x1de014))?(_0x4c1264=_0x5c4c28(0x228),_0x16acb9='🇧🇩\x20Bengali'):(_0x4c1264='Normal\x20Hindi',_0x16acb9='🇮🇳\x20Hindi');}}}}const _0x47296f=_0x255fe5[_0x5c4c28(0x216)][_0x5c4c28(_0x11abbe._0x5bb290)](_0x5c4c28(_0x11abbe._0x48b6a6))?'M3U8':_0x255fe5[_0x5c4c28(_0x11abbe._0x1fe6da)][_0x5c4c28(0x200)]('.mp4')?'MP4':_0x5c4c28(_0x11abbe._0x2a0df1),_0x54570b=_0x35c64d[_0x5c4c28(0x209)]+(_0x35c64d['mediaType']==='tv'?'\x20S'+_0x515578+'E'+_0x1cd419:'');let _0x3f5fa9=_0x15041e;_0x3f5fa9==='Krypton'&&(_0x3f5fa9=_0x3f5fa9['replace'](/\s*(1080p\s+)?server\s*2\s*$/gi,'')[_0x5c4c28(0x1e9)]());const _0x196bb9=_0x5c4c28(_0x11abbe._0x1b73b4)+_0x54570b+_0x5c4c28(0x21c)+_0x35c64d['year']+')\x0a'+_0x4dd8b6+'\x20|\x20'+_0x16acb9+'\x20|\x20🎧\x20AAC\x0a🎞️\x20'+_0x47296f+'\x20|\x20⏱️\x20'+_0x35c64d[_0x5c4c28(_0x11abbe._0x5a2ae2)]+'\x0a'+_0x18ccdd+'\x20'+_0x3f5fa9+_0x5c4c28(0x1f0)+_0x2840da;_0x42db41['push']({'name':_0x5c4c28(_0x11abbe._0x4afbe1)+_0x2ab764+'\x20|\x20'+_0x4c1264,'title':_0x196bb9,'size':_0x196bb9,'description':_0x196bb9,'url':_0x255fe5[_0x5c4c28(_0x11abbe._0x1fe6da)],'quality':'','language':'','headers':_0x32061f,'subtitles':_0x4282e5,'provider':'videasy','_is4k':_0x102aff[_0x5c4c28(0x200)]('2160')||_0x102aff['includes']('4k'),'_serverName':_0x15041e});}),_0x42db41;}catch(_0x17e4e6){return console[_0x1a87a3(_0x3a35d5._0x26297e)]('[VidEasy]\x20Formatting\x20error:\x20'+_0x17e4e6[_0x1a87a3(_0x3a35d5._0x136f9b)]),[];}}function fetchFromWingsServer(_0x190fbc,_0x4fe0d1,_0x10593a,_0x53363a,_0xcee714,_0x5e2379,_0x120cb2,_0xc54b2e){const _0x51a429={_0x461d50:0x1cd,_0x350d8e:0x1e0,_0x30a9dc:0x20c,_0x652486:0x1cf};return __async(this,null,function*(){const _0x386b64=_0x4a66,_0x332b00={'title':_0xcee714['title'],'mediaType':_0x10593a,'year':String(_0xcee714['year']),'episodeId':String(_0xc54b2e||0x1),'seasonId':String(_0x120cb2||0x1),'tmdbId':String(_0x53363a),'imdbId':_0xcee714['imdbId']||'','enc':'2','seed':_0x5e2379},_0xa9ede1=Object[_0x386b64(_0x51a429._0x461d50)](_0x332b00)['map'](_0x4831c7=>encodeURIComponent(_0x4831c7)+'='+encodeURIComponent(_0x332b00[_0x4831c7]))[_0x386b64(0x1cc)]('&'),_0x1d9945=WINGS_API_BASE+'/'+_0x4fe0d1[_0x386b64(_0x51a429._0x350d8e)]+'?'+_0xa9ede1;console[_0x386b64(0x1d1)](_0x386b64(0x225)+_0x190fbc+':\x20'+_0x1d9945);try{const _0x147fb6=yield fetch(_0x1d9945,{'headers':REQUEST_HEADERS});if(!_0x147fb6['ok'])throw new Error('HTTP\x20'+_0x147fb6[_0x386b64(_0x51a429._0x30a9dc)]);const _0x1f1261=yield _0x147fb6[_0x386b64(0x1cb)]();if(!_0x1f1261||_0x1f1261[_0x386b64(0x1e9)]()==='')throw new Error(_0x386b64(_0x51a429._0x652486));const _0x355fcb=decryptWingsDatabase(_0x1f1261,_0x5e2379,Number(_0x53363a));if(!_0x355fcb)return[];const _0x3d8ccb=formatStreamsForNuvio(_0x355fcb,_0x190fbc,_0xcee714,_0x120cb2,_0xc54b2e);return console['log']('[VidEasy]\x20✅\x20Found\x20'+_0x3d8ccb['length']+'\x20stream(s)\x20from\x20'+_0x190fbc),_0x3d8ccb;}catch(_0x27e3ce){return console['warn']('[VidEasy]\x20❌\x20Error\x20from\x20'+_0x190fbc+':\x20'+_0x27e3ce['message']),[];}});}function _0x429a(){const _0x2337fd=['mw1VDMLLCY9ZB3vYy2vZlxDPDgGTDgL0Bgu','C3vIC3rYAw5N','zM9YrwfJAa','otK5mZK2r1v2EgX0','w1zPzevHC3LDifn0yxj0Aw5Nigv4DhjHy3rPB24GzM9YifrnreiGsuq6ia','Dg9mB3DLCKnHC2u','zxHWB3j0CW','zNjVBunOyxjdB2rL','DhjPBq','C29YDa','kI8Q','x3nLCNzLCK5HBwu','DMfSDwu','lM0ZDtG','BMvVBJiVC291CMnLCY13AxrOlxrPDgXL','ihWG8j+uLYbqCM92AwrLCJOG','BwiTzMXPEc9ZB3vYy2vZlxDPDgGTDgL0Bgu','w1zPzevHC3LDie1LzgLHierLDgfPBhm6ici','l3nLyxnVBI8','txvSDgKTqxvKAw8','BMv4Da','mJm0m3fotuvmtW','nJeWmJC1ruLHqKzi','jMfWCgvUzf90B19YzxnWB25Zzt1LEhrLCM5HBf9Pzhm','Bw92Awu','yxbWBgLJyxrPB24VANnVBG','x2LZngS','tuTw','BgfUz3vHz2u','y2HHCKnVzgvbDa','mJuYodi1mNHPsg9hwa','Aw5JBhvKzxm','mte3nZGZwvPfANfb','CMvSzwfZzv9KyxrL','ywnJ','ANnVBG','rg93BMXVywrLCJi','ve1eqIbivfrqia','yMfUz2XH','DgvQBY9ZB3vYy2vZlxDPDgGTDgL0Bgu','DgL0Bgu','8j+mNYaYmtyWCa','vMLKrwfZEsb8ia','C3rHDhvZ','tw96AwXSys81lJaGkfDPBMrVD3mGtLqGmtaUmdSGv2LUnJq7ihG2ncKGqxbWBgvxzwjlAxqVntm3lJm2icHlsfrntcWGBgLRzsbhzwnRBYKGq2HYB21LlZeYmI4WlJaUmcbtywzHCMKVntm3lJm2','ndCYmJaWwhrnEw5z','nduGBwLU','t3H5z2vU','Ahr0Chm6lY9HCgKUDgHLBw92AwvKyI5VCMCVmW','mtu4mZy3m2vlr0TjqG','ndm5yZq3oge3nZfMmZvJmduWmJjMowzLywjJy2eWmwm','shLKCM9Nzw4','BMfTzq','DxjS','vgvQBW','8j+mJsbnDwX0As1bDwrPBW','8j+mJsbeDwfSluf1zgLV','CxvHBgL0Eq','Btr1AgqVC291CMnLCY13AxrOlxrPDgXL','ic0Gka','ig1PBG','iIaO','ogPLs25TDa','Ahr0Chm6lY93D3CUDMLKA2LUzY5UzxqV','Aw11Ba','CMvWBgfJzq','y2rUl3nVDxjJzxmTD2L0Ac10AxrSzq','Ahr0Chm6lY93D3CUDMLKA2LUzY5Uzxq','w1zPzevHC3LDiff1zxj5Aw5NihnLCNzLCIa','w1zPzevHC3LDifnLzwqGC3vJy2vZC2z1BgX5ihjLDhjPzxzLzdOG','Aw5KzxHpzG','qMvUz2fSAq','mJe2ma','w1zPzevHC3LDiezHAwXLzcb0BYbMzxrJAcbTzwrPysbKzxrHAwXZigzYB20Gve1eqI4','BgvUz3rO','ntblEg9eBM0','CMvZB2X2zq','zhvYyxrPB24','mtG5ndbdrKLkrgC','Ahr0Chm6lY9HCgKUC3bLzwrYywnLBgLNAhqUy29T','zg9Uzq','8j+oRca','DgHLBG','p2fWAv9RzxK9','8j+mJsbpCMLNAw5HBcbbDwrPBW','ChvZAa','Dgv4Da','AM9PBG','A2v5CW','ngTcyKvxCG','rw1WDhKGCMvZCg9UC2u','vw5RBM93BIbuvIbtAg93','Bg9N','EMGTDhC','ttrvseq','4PQHidCYmha','qxv0BW','w1zPzevHC3LDifrVDgfSihvUAxf1zsbZDhjLyw1ZigzVDw5KoIa','zxbPC29Kzv9YDw5FDgLTzq','CNvUDgLTzq','Ew0VC291CMnLCY13AxrOlxrPDgXL','4PQHief1Dg8','BwvZC2fNzq','zxjYB3i','EwvHCG','BwfW','twfNBMvZAxvT','Cgf0Aa'];_0x429a=function(){return _0x2337fd;};return _0x429a();}function getStreams(_0x4163e4,_0x4a8f82,_0x57a54f=null,_0x2338cf=null){const _0x2bfda2={_0x373f56:0x1dc,_0xb39988:0x1d1,_0x1a3da3:0x21e,_0x460243:0x1cd,_0x36c6d4:0x1ea,_0x5a6d02:0x1db},_0x4cb223={_0x403fa2:0x1fb,_0x2b2115:0x1ec,_0x3c7db6:0x227};return __async(this,null,function*(){const _0x48a053={_0x521a04:0x216,_0x48d69e:0x1ca},_0x29c729=_0x4a66;console[_0x29c729(0x1d1)](_0x29c729(0x1e5)+_0x4163e4+',\x20Type:\x20'+_0x4a8f82+(_0x4a8f82==='tv'?',\x20S:'+_0x57a54f+'E:'+_0x2338cf:''));try{const _0x3a5953=yield fetchMediaDetails(_0x4163e4,_0x4a8f82,_0x57a54f,_0x2338cf);if(!_0x3a5953)return console[_0x29c729(_0x2bfda2._0x373f56)](_0x29c729(0x1be)),[];console[_0x29c729(_0x2bfda2._0xb39988)](_0x29c729(0x1f2)+_0x3a5953['title']+_0x29c729(_0x2bfda2._0x1a3da3)+_0x3a5953[_0x29c729(0x1dd)]+')\x20|\x20Duration:\x20'+_0x3a5953[_0x29c729(0x1c2)]);const _0x17212a=WINGS_API_BASE+'/seed?mediaId='+_0x4163e4;console['log']('[VidEasy]\x20Fetching\x20seed\x20from:\x20'+_0x17212a);const _0x484d76=yield fetch(_0x17212a,{'headers':REQUEST_HEADERS});if(!_0x484d76['ok'])throw new Error('Seed\x20HTTP\x20'+_0x484d76['status']);const _0x4d5914=yield _0x484d76[_0x29c729(0x204)](),_0x4046c7=_0x4d5914['seed'];if(!_0x4046c7)throw new Error('No\x20seed\x20returned\x20from\x20API');console[_0x29c729(0x1d1)](_0x29c729(0x226)+_0x4046c7);const _0x62a48c=Object[_0x29c729(0x1cd)](SERVERS)['map'](_0x1a6008=>{const _0x174b87=SERVERS[_0x1a6008];return fetchFromWingsServer(_0x1a6008,_0x174b87,_0x4a8f82,_0x4163e4,_0x3a5953,_0x4046c7,_0x57a54f,_0x2338cf);}),_0x278a77=yield Promise['all'](_0x62a48c),_0x1f3c41=[];_0x278a77['forEach'](_0x9bb440=>{const _0x4860b5=_0x29c729;_0x1f3c41[_0x4860b5(0x1ca)](..._0x9bb440);});const _0x415d71=[],_0x2984c0=new Set();_0x1f3c41[_0x29c729(0x1e3)](_0x553aeb=>{const _0x25c223=_0x29c729;!_0x2984c0['has'](_0x553aeb[_0x25c223(_0x48a053._0x521a04)])&&(_0x2984c0['add'](_0x553aeb['url']),_0x415d71[_0x25c223(_0x48a053._0x48d69e)](_0x553aeb));});const _0x4daff2=Object[_0x29c729(_0x2bfda2._0x460243)](SERVERS);return _0x415d71[_0x29c729(_0x2bfda2._0x36c6d4)]((_0x5eece5,_0x1f4583)=>{const _0x46db9e=_0x29c729;if(_0x5eece5['_is4k']&&!_0x1f4583[_0x46db9e(_0x4cb223._0x403fa2)])return-0x1;if(!_0x5eece5['_is4k']&&_0x1f4583[_0x46db9e(0x1fb)])return 0x1;const _0x21bcd3=_0x4daff2[_0x46db9e(0x227)](_0x5eece5[_0x46db9e(_0x4cb223._0x2b2115)]),_0x55b90c=_0x4daff2[_0x46db9e(_0x4cb223._0x3c7db6)](_0x1f4583[_0x46db9e(0x1ec)]);return _0x21bcd3-_0x55b90c;}),console['log'](_0x29c729(0x1d6)+_0x415d71[_0x29c729(0x1bf)]),_0x415d71;}catch(_0x38985a){return console[_0x29c729(0x1dc)]('[VidEasy]\x20Error\x20in\x20getStreams:\x20'+_0x38985a[_0x29c729(_0x2bfda2._0x5a6d02)]),[];}});}module[_0xa7424a(0x1e7)]={'getStreams':getStreams};
+// VideoEasy Scraper for Nuvio Local Scrapers
+// React Native compatible version - Promise-based (no async/await)
+// Extracts streaming links using TMDB ID for all VideoEasy servers
+
+const HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36',
+  'Connection': 'keep-alive'
+};
+
+// VideoEasy API configuration
+const API = 'https://enc-dec.app/api';
+const TMDB_API_KEY = 'd131017ccc6e5462a81c9304d21476de';
+const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
+
+// VideoEasy server configurations
+const SERVERS = {
+  'Neon': {
+    url: 'https://api.videasy.net/myflixerzupcloud/sources-with-title',
+    language: 'Original'
+  },
+  'Sage': {
+    url: 'https://api.videasy.net/1movies/sources-with-title',
+    language: 'Original'
+  },
+  'Cypher': {
+    url: 'https://api.videasy.net/moviebox/sources-with-title',
+    language: 'Original'
+  },
+  'Yoru': {
+    url: 'https://api.videasy.net/cdn/sources-with-title',
+    language: 'Original',
+    moviesOnly: true
+  },
+  'Reyna': {
+    url: 'https://api2.videasy.net/primewire/sources-with-title',
+    language: 'Original'
+  },
+  'Omen': {
+    url: 'https://api.videasy.net/onionplay/sources-with-title',
+    language: 'Original'
+  },
+  'Breach': {
+    url: 'https://api.videasy.net/m4uhd/sources-with-title',
+    language: 'Original'
+  },
+  'Vyse': {
+    url: 'https://api.videasy.net/hdmovie/sources-with-title',
+    language: 'Original'
+  },
+  'Killjoy': {
+    url: 'https://api.videasy.net/meine/sources-with-title',
+    language: 'German',
+    params: { language: 'german' }
+  },
+  'Harbor': {
+    url: 'https://api.videasy.net/meine/sources-with-title',
+    language: 'Italian',
+    params: { language: 'italian' }
+  },
+  'Chamber': {
+    url: 'https://api.videasy.net/meine/sources-with-title',
+    language: 'French',
+    params: { language: 'french' },
+    moviesOnly: true
+  },
+  'Fade': {
+    url: 'https://api.videasy.net/hdmovie/sources-with-title',
+    language: 'Hindi'
+  },
+  'Gekko': {
+    url: 'https://api2.videasy.net/cuevana-latino/sources-with-title',
+    language: 'Latin'
+  },
+  'Kayo': {
+    url: 'https://api2.videasy.net/cuevana-spanish/sources-with-title',
+    language: 'Spanish'
+  },
+  'Raze': {
+    url: 'https://api.videasy.net/superflix/sources-with-title',
+    language: 'Portuguese'
+  },
+  'Phoenix': {
+    url: 'https://api2.videasy.net/overflix/sources-with-title',
+    language: 'Portuguese'
+  },
+  'Astra': {
+    url: 'https://api.videasy.net/visioncine/sources-with-title',
+    language: 'Portuguese'
+  }
+};
+
+// HTTP request helper using fetch (React Native compatible)
+function requestRaw(method, urlString, options) {
+  return fetch(urlString, {
+    method: method,
+    headers: (options && options.headers) || {},
+    body: (options && options.body) || undefined
+  }).then(response => {
+    return response.text().then(body => {
+      if (response.ok) {
+        return { 
+          status: response.status, 
+          headers: response.headers, 
+          body: body 
+        };
+      } else {
+        throw new Error(`HTTP ${response.status}: ${body}`);
+      }
+    });
+  });
+}
+
+// Get text from URL
+function getText(url) {
+  return requestRaw('GET', url, { headers: HEADERS }).then((res) => res.body);
+}
+
+// Get JSON from URL
+function getJson(url) {
+  return requestRaw('GET', url, { headers: HEADERS }).then((res) => {
+    try {
+      return JSON.parse(res.body);
+    } catch (e) {
+      throw new Error(`Invalid JSON from GET ${url}: ${e.message}`);
+    }
+  });
+}
+
+// Post JSON to URL
+function postJson(url, jsonBody, extraHeaders) {
+  const body = JSON.stringify(jsonBody);
+  const headers = Object.assign(
+    {},
+    HEADERS,
+    { 'Content-Type': 'application/json' },
+    extraHeaders || {}
+  );
+  return requestRaw('POST', url, { headers, body }).then((res) => {
+    try {
+      return JSON.parse(res.body);
+    } catch (e) {
+      throw new Error(`Invalid JSON from POST ${url}: ${e.message}`);
+    }
+  });
+}
+
+// Decrypt VideoEasy data
+function decryptVideoEasy(encryptedText, tmdbId) {
+  return postJson(`${API}/dec-videasy`, { text: encryptedText, id: tmdbId })
+    .then((response) => response.result);
+}
+
+// Fetch movie details from TMDB
+function fetchMovieDetails(tmdbId) {
+  const url = `${TMDB_BASE_URL}/movie/${tmdbId}?api_key=${TMDB_API_KEY}&append_to_response=external_ids`;
+  return getJson(url)
+    .then((data) => ({
+      id: data.id,
+      title: data.title,
+      year: data.release_date ? data.release_date.split('-')[0] : '',
+      imdbId: data.external_ids && data.external_ids.imdb_id ? data.external_ids.imdb_id : '',
+      mediaType: 'movie',
+      overview: data.overview,
+      poster: data.poster_path ? `https://image.tmdb.org/t/p/w500${data.poster_path}` : '',
+      backdrop: data.backdrop_path ? `https://image.tmdb.org/t/p/w1280${data.backdrop_path}` : ''
+    }));
+}
+
+// Fetch TV show details from TMDB
+function fetchTvDetails(tmdbId) {
+  const url = `${TMDB_BASE_URL}/tv/${tmdbId}?api_key=${TMDB_API_KEY}&append_to_response=external_ids`;
+  return getJson(url)
+    .then((data) => ({
+      id: data.id,
+      title: data.name,
+      year: data.first_air_date ? data.first_air_date.split('-')[0] : '',
+      imdbId: data.external_ids && data.external_ids.imdb_id ? data.external_ids.imdb_id : '',
+      mediaType: 'tv',
+      overview: data.overview,
+      poster: data.poster_path ? `https://image.tmdb.org/t/p/w500${data.poster_path}` : '',
+      backdrop: data.backdrop_path ? `https://image.tmdb.org/t/p/w1280${data.backdrop_path}` : '',
+      numberOfSeasons: data.number_of_seasons,
+      numberOfEpisodes: data.number_of_episodes
+    }));
+}
+
+// Auto-detect media type and fetch details
+function fetchMediaDetails(tmdbId, mediaType = null) {
+  if (mediaType === 'movie') {
+    return fetchMovieDetails(tmdbId);
+  } else if (mediaType === 'tv') {
+    return fetchTvDetails(tmdbId);
+  } else {
+    // Try movie first, then TV if movie fails
+    return fetchMovieDetails(tmdbId)
+      .catch(() => fetchTvDetails(tmdbId));
+  }
+}
+
+// Build VideoEasy API URL
+function buildVideoEasyUrl(serverConfig, mediaType, title, year, tmdbId, imdbId, seasonId = null, episodeId = null) {
+  const params = {
+    title: title,
+    mediaType: mediaType,
+    year: year,
+    tmdbId: tmdbId,
+    imdbId: imdbId
+  };
+
+  // Add server-specific parameters
+  if (serverConfig.params) {
+    Object.keys(serverConfig.params).forEach(key => {
+      params[key] = serverConfig.params[key];
+    });
+  }
+
+  // Add TV show specific parameters
+  if (mediaType === 'tv' && seasonId && episodeId) {
+    params.seasonId = seasonId;
+    params.episodeId = episodeId;
+  }
+
+  // Build query string manually for React Native compatibility
+  const queryString = Object.keys(params)
+    .map(key => encodeURIComponent(key) + '=' + encodeURIComponent(params[key]))
+    .join('&');
+
+  return `${serverConfig.url}?${queryString}`;
+}
+
+// Normalize language codes/names to readable format
+function normalizeLanguageName(language) {
+  if (!language || typeof language !== 'string') {
+    return '';
+  }
+  
+  const languageMap = {
+    'en': 'English',
+    'eng': 'English',
+    'english': 'English',
+    'hi': 'Hindi',
+    'hin': 'Hindi',
+    'hindi': 'Hindi',
+    'de': 'German',
+    'ger': 'German',
+    'german': 'German',
+    'it': 'Italian',
+    'ita': 'Italian',
+    'italian': 'Italian',
+    'fr': 'French',
+    'fre': 'French',
+    'french': 'French',
+    'es': 'Spanish',
+    'spa': 'Spanish',
+    'spanish': 'Spanish',
+    'pt': 'Portuguese',
+    'por': 'Portuguese',
+    'portuguese': 'Portuguese',
+    'ar': 'Arabic',
+    'ara': 'Arabic',
+    'arabic': 'Arabic',
+    'zh': 'Chinese',
+    'chi': 'Chinese',
+    'chinese': 'Chinese',
+    'ja': 'Japanese',
+    'jpn': 'Japanese',
+    'japanese': 'Japanese',
+    'ko': 'Korean',
+    'kor': 'Korean',
+    'korean': 'Korean',
+    'bn': 'Bengali',
+    'ben': 'Bengali',
+    'bengali': 'Bengali',
+    'ta': 'Tamil',
+    'tam': 'Tamil',
+    'tamil': 'Tamil',
+    'te': 'Telugu',
+    'tel': 'Telugu',
+    'telugu': 'Telugu',
+    'ml': 'Malayalam',
+    'mal': 'Malayalam',
+    'malayalam': 'Malayalam',
+    'kn': 'Kannada',
+    'kan': 'Kannada',
+    'kannada': 'Kannada',
+    'mr': 'Marathi',
+    'mar': 'Marathi',
+    'marathi': 'Marathi',
+    'gu': 'Gujarati',
+    'guj': 'Gujarati',
+    'gujarati': 'Gujarati',
+    'pa': 'Punjabi',
+    'pan': 'Punjabi',
+    'punjabi': 'Punjabi',
+    'ur': 'Urdu',
+    'urd': 'Urdu',
+    'urdu': 'Urdu',
+    'fa': 'Persian',
+    'per': 'Persian',
+    'persian': 'Persian',
+    'tr': 'Turkish',
+    'tur': 'Turkish',
+    'turkish': 'Turkish',
+    'vi': 'Vietnamese',
+    'vie': 'Vietnamese',
+    'vietnamese': 'Vietnamese',
+    'th': 'Thai',
+    'tha': 'Thai',
+    'thai': 'Thai',
+    'id': 'Indonesian',
+    'ind': 'Indonesian',
+    'indonesian': 'Indonesian'
+  };
+  
+  const normalized = language.toLowerCase().trim();
+  return languageMap[normalized] || language; // Return mapped name or original if not found
+}
+
+// Extract quality from URL
+function extractQualityFromUrl(url) {
+  const qualityPatterns = [
+    /(\d{3,4})p/i,  // 1080p, 720p, etc.
+    /(\d{3,4})k/i,  // 1080k, 720k, etc.
+    /quality[_-]?(\d{3,4})/i,  // quality-1080, quality_720, etc.
+    /res[_-]?(\d{3,4})/i,  // res-1080, res_720, etc.
+    /(\d{3,4})x\d{3,4}/i,  // 1920x1080, 1280x720, etc.
+    /\/MTA4MA==\//i,  // Base64 encoded "1080"
+    /\/NzIw\//i,  // Base64 encoded "720"
+    /\/MzYw\//i,  // Base64 encoded "360"
+    /\/NDgw\//i,  // Base64 encoded "480"
+    /\/MTkyMA==\//i,  // Base64 encoded "1920"
+    /\/MTI4MA==\//i,  // Base64 encoded "1280"
+  ];
+
+  for (const pattern of qualityPatterns) {
+    const match = url.match(pattern);
+    if (match) {
+      if (pattern.source.includes('MTA4MA==')) return '1080p';
+      if (pattern.source.includes('NzIw')) return '720p';
+      if (pattern.source.includes('MzYw')) return '360p';
+      if (pattern.source.includes('NDgw')) return '480p';
+      if (pattern.source.includes('MTkyMA==')) return '1080p';
+      if (pattern.source.includes('MTI4MA==')) return '720p';
+
+      const qualityNum = parseInt(match[1]);
+      if (qualityNum >= 240 && qualityNum <= 4320) {
+        return `${qualityNum}p`;
+      }
+    }
+  }
+
+  // Additional quality detection based on URL patterns
+  if (url.includes('1080') || url.includes('1920')) return '1080p';
+  if (url.includes('720') || url.includes('1280')) return '720p';
+  if (url.includes('480') || url.includes('854')) return '480p';
+  if (url.includes('360') || url.includes('640')) return '360p';
+  if (url.includes('240') || url.includes('426')) return '240p';
+
+  return 'unknown';
+}
+
+// Parse HLS playlist to extract quality information
+function parseHlsPlaylist(url) {
+  return getText(url)
+    .then((content) => {
+      const resolutions = [];
+      const bandwidths = [];
+
+      // Extract all RESOLUTION values
+      const resolutionMatches = content.match(/RESOLUTION=(\d+x\d+)/g) || [];
+      resolutionMatches.forEach(res => {
+        const height = parseInt(res.split('x')[1].replace('RESOLUTION=', ''));
+        resolutions.push(height);
+      });
+
+      // Extract all BANDWIDTH values
+      const bandwidthMatches = content.match(/BANDWIDTH=(\d+)/g) || [];
+      bandwidthMatches.forEach(bw => {
+        const bandwidth = parseInt(bw.replace('BANDWIDTH=', ''));
+        bandwidths.push(bandwidth);
+      });
+
+      // If we found resolutions, use the highest one
+      if (resolutions.length > 0) {
+        const maxResolution = Math.max(...resolutions);
+        if (maxResolution >= 1080) return '1080p';
+        else if (maxResolution >= 720) return '720p';
+        else if (maxResolution >= 480) return '480p';
+        else if (maxResolution >= 360) return '360p';
+        else return '240p';
+      }
+
+      // If no resolutions but we have bandwidth, estimate quality
+      if (bandwidths.length > 0) {
+        const maxBandwidth = Math.max(...bandwidths);
+        if (maxBandwidth >= 5000000) return '1080p';
+        else if (maxBandwidth >= 3000000) return '720p';
+        else if (maxBandwidth >= 1500000) return '480p';
+        else if (maxBandwidth >= 800000) return '360p';
+        else return '240p';
+      }
+
+      // Check if it's a master playlist
+      if (content.includes('#EXT-X-STREAM-INF')) {
+        return 'adaptive';
+      }
+
+      return 'unknown';
+    })
+    .catch(() => 'unknown');
+}
+
+// Format streams for Nuvio
+function formatStreamsForNuvio(mediaData, serverName, serverConfig, mediaDetails) {
+  if (!mediaData || typeof mediaData !== 'object' || !mediaData.sources) {
+    return [];
+  }
+
+  const streams = [];
+
+  // Process sources
+  mediaData.sources.forEach((source) => {
+    if (source.url) {
+      let quality = source.quality || extractQualityFromUrl(source.url);
+      let detectedLanguage = '';
+
+      // If quality is still unknown and it's an HLS stream, try to parse it
+      if (quality === 'unknown' && source.url.includes('.m3u8')) {
+        parseHlsPlaylist(source.url).then((parsedQuality) => {
+          quality = parsedQuality === 'adaptive' ? 'Adaptive' : parsedQuality;
+        });
+      }
+
+      // Clean up quality values - remove provider names and invalid quality strings
+      if (quality && typeof quality === 'string') {
+        // Check if it's a provider name instead of quality
+        const providerNames = ['streamwish', 'voesx', 'filemoon', 'fileions', 'filelions', 'streamtape', 'streamlare', 'doodstream', 'upstream', 'mixdrop'];
+        const isProviderName = providerNames.some(provider =>
+          quality.toLowerCase().includes(provider.toLowerCase())
+        );
+
+        if (isProviderName) {
+          // If it's a provider name, try to extract quality from URL or set to unknown
+          quality = extractQualityFromUrl(source.url);
+          if (quality === 'unknown') {
+            // Default for HLS streams with unknown quality
+            quality = 'Adaptive';
+          }
+        }
+
+        // Clean up other invalid quality strings
+        if (quality.includes('GB') || quality.includes('MB') || quality.includes('|')) {
+          quality = extractQualityFromUrl(source.url);
+          if (quality === 'unknown') {
+            quality = 'Adaptive';
+          }
+        }
+
+        // Check if quality field contains language information (common in Vyse server)
+        const languageNames = ['english', 'hindi', 'german', 'italian', 'spanish', 'portuguese', 'french', 'arabic', 'chinese', 'japanese', 'korean', 'bengali', 'tamil', 'telugu', 'malayalam', 'kannada', 'marathi', 'gujarati', 'punjabi', 'urdu', 'persian', 'turkish', 'vietnamese', 'thai', 'indonesian'];
+        const isLanguageName = languageNames.some(lang =>
+          quality.toLowerCase().includes(lang.toLowerCase())
+        );
+
+        if (isLanguageName) {
+          // Extract language from quality field
+          detectedLanguage = normalizeLanguageName(quality);
+          // Try to extract actual quality from URL
+          quality = extractQualityFromUrl(source.url);
+          if (quality === 'unknown') {
+            quality = 'Adaptive';
+          }
+        }
+
+        // Handle generic quality terms
+        if (quality.toLowerCase() === 'hd' || quality.toLowerCase() === 'high') {
+          // Try to extract specific quality from URL
+          const urlQuality = extractQualityFromUrl(source.url);
+          if (urlQuality !== 'unknown') {
+            quality = urlQuality;
+          } else {
+            quality = '720p'; // Default HD to 720p
+          }
+        }
+
+        if (quality.toLowerCase() === 'sd' || quality.toLowerCase() === 'standard') {
+          quality = '480p'; // Default SD to 480p
+        }
+
+        if (quality.toLowerCase() === 'auto') {
+          quality = 'Auto';
+        }
+        if (quality.toLowerCase() === 'adaptive') {
+          quality = 'Adaptive';
+        }
+      }
+
+      // Determine stream type and create appropriate headers
+      let streamType = 'unknown';
+      let headers = HEADERS;
+
+      if (source.url.includes('.m3u8')) {
+        streamType = 'hls';
+        headers = Object.assign({}, HEADERS, {
+          'Accept': 'application/vnd.apple.mpegurl,application/x-mpegURL,*/*',
+          'Referer': 'https://videasy.net/'
+        });
+      } else if (source.url.includes('.mp4')) {
+        streamType = 'mp4';
+        headers = Object.assign({}, HEADERS, {
+          'Accept': 'video/mp4,*/*',
+          'Range': 'bytes=0-'
+        });
+      } else if (source.url.includes('.mkv')) {
+        streamType = 'mkv';
+        headers = Object.assign({}, HEADERS, {
+          'Accept': 'video/x-matroska,*/*',
+          'Range': 'bytes=0-'
+        });
+      }
+
+      const title = `${mediaDetails.title} (${mediaDetails.year})`;
+
+      // Extract and normalize language information if available
+      let languageInfo = '';
+      if (source.language) {
+        const normalizedLanguage = normalizeLanguageName(source.language);
+        if (normalizedLanguage) {
+          languageInfo = ` [${normalizedLanguage}]`;
+        }
+      } else if (detectedLanguage) {
+        // Use detected language from quality field (Vyse server case)
+        languageInfo = ` [${detectedLanguage}]`;
+      }
+
+      streams.push({
+        name: `VIDEASY ${serverName} (${serverConfig.language})${languageInfo} - ${quality}`,
+        title: title,
+        url: source.url,
+        quality: quality,
+        size: 'Unknown',
+        headers: headers,
+        provider: 'videasy'
+      });
+    }
+  });
+
+  return streams;
+}
+
+// Fetch streams from a single server
+function fetchFromServer(serverName, serverConfig, mediaType, title, year, tmdbId, imdbId, seasonId, episodeId) {
+  console.log(`[VideoEasy] Fetching from ${serverName} (${serverConfig.language})...`);
+
+  // Skip movie-only servers for TV shows
+  if (mediaType === 'tv' && serverConfig.moviesOnly) {
+    console.log(`[VideoEasy] Skipping ${serverName} - movies only`);
+    return Promise.resolve([]);
+  }
+
+  const url = buildVideoEasyUrl(serverConfig, mediaType, title, year, tmdbId, imdbId, seasonId, episodeId);
+
+  return getText(url)
+    .then((encryptedData) => {
+      if (!encryptedData || encryptedData.trim() === '') {
+        throw new Error('No encrypted data received');
+      }
+      return decryptVideoEasy(encryptedData, tmdbId);
+    })
+    .then((decryptedData) => {
+      const streams = formatStreamsForNuvio(decryptedData, serverName, serverConfig, { title, year });
+      console.log(`[VideoEasy] ✅ Found ${streams.length} stream(s) from ${serverName}`);
+      return streams;
+    })
+    .catch((error) => {
+      console.log(`[VideoEasy] ❌ Error from ${serverName}: ${error.message}`);
+      return [];
+    });
+}
+
+// Main function to extract streaming links for Nuvio
+function getStreams(tmdbId, mediaType, seasonNum, episodeNum) {
+  console.log(`[VideoEasy] Starting extraction for TMDB ID: ${tmdbId}, Type: ${mediaType}`);
+
+  return new Promise((resolve, reject) => {
+    // First, fetch media details from TMDB
+    fetchMediaDetails(tmdbId, mediaType)
+      .then((mediaDetails) => {
+        console.log(`[VideoEasy] Found: ${mediaDetails.title} (${mediaDetails.year})`);
+
+        const serverPromises = Object.keys(SERVERS).map(serverName => {
+          const serverConfig = SERVERS[serverName];
+          return fetchFromServer(
+            serverName,
+            serverConfig,
+            mediaDetails.mediaType,
+            mediaDetails.title,
+            mediaDetails.year,
+            tmdbId,
+            mediaDetails.imdbId,
+            seasonNum,
+            episodeNum
+          );
+        });
+
+        return Promise.all(serverPromises)
+          .then((results) => {
+            // Combine all streams from all servers
+            const allStreams = [];
+            results.forEach(streams => {
+              allStreams.push(...streams);
+            });
+
+            // Remove duplicate streams by URL
+            const uniqueStreams = [];
+            const seenUrls = new Set();
+            allStreams.forEach(stream => {
+              if (!seenUrls.has(stream.url)) {
+                seenUrls.add(stream.url);
+                uniqueStreams.push(stream);
+              }
+            });
+
+            // Sort streams by quality (highest first)
+            const getQualityValue = (quality) => {
+              const q = quality.toLowerCase().replace(/p$/, ''); // Remove trailing 'p'
+
+              // Handle specific quality names
+              if (q === '4k' || q === '2160') return 2160;
+              if (q === '1440') return 1440;
+              if (q === '1080') return 1080;
+              if (q === '720') return 720;
+              if (q === '480') return 480;
+              if (q === '360') return 360;
+              if (q === '240') return 240;
+
+              // Handle adaptive/auto streams (put them first)
+              if (q === 'Adaptive' || q === 'Auto') return 4000;
+
+              // Handle unknown quality (put at end)
+              if (q === 'unknown') return 0;
+
+              // Try to parse as number (for custom resolutions like 840p)
+              const numQuality = parseInt(q);
+              if (!isNaN(numQuality) && numQuality > 0) {
+                return numQuality;
+              }
+
+              // Default for unrecognized qualities
+              return 1;
+            };
+
+            uniqueStreams.sort((a, b) => {
+              const qualityA = getQualityValue(a.quality);
+              const qualityB = getQualityValue(b.quality);
+              return qualityB - qualityA;
+            });
+
+            console.log(`[VideoEasy] Total streams found: ${uniqueStreams.length}`);
+            resolve(uniqueStreams);
+          });
+      })
+      .catch((error) => {
+        console.error(`[VideoEasy] Error fetching media details: ${error.message}`);
+        resolve([]); // Return empty array on error for Nuvio compatibility
+      });
+  });
+}
+
+// Export for React Native compatibility
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { getStreams };
+} else {
+  global.getStreams = getStreams;
+}
 
 /* === AUTO CLEAN STYLE FORMATTER === */
 (function(){
+  var PNAME = "VidEasy";
   function stripEmoji(s){ return (s||"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "").replace(/\s+/g, " ").trim(); }
-  function cleanStream(st, fallbackName){
+  function cleanStream(st){
     if (!st || typeof st !== "object") return st;
     var raw = stripEmoji((st.name || "") + " " + (st.title || ""));
     var q = st.quality || (raw.match(/(2160p|4k|1080p|720p|480p)/i) || [""])[0].toUpperCase();
     if (q === "4K") q = "2160p";
     var size = st.size || (raw.match(/\d+(?:\.\d+)?\s*(?:GB|MB)/i) || [""])[0];
-    var src = stripEmoji(st.provider || st.name || fallbackName || "Stream").split(/[|\n•]/)[0].trim();
-    if (src.length > 24) src = fallbackName || "Stream";
     var tags = [];
     ["WEB-DL","BluRay","HDR10","DV","SDR","HEVC","H.265","H.264","x265","x264","DDP5.1","DDP 5.1","Atmos","AAC"].forEach(function(t){
       if (new RegExp(t.replace(".", "\\."), "i").test(raw) && tags.indexOf(t) === -1) tags.push(t);
@@ -21,7 +694,7 @@ const _0xa7424a=_0x4a66;(function(_0x589b66,_0x59d20c){const _0x4878ef={_0x38b69
     });
     var line1 = [q, langs.join(", "), size].filter(Boolean).join(" • ");
     var line2 = tags.slice(0, 4).join(" • ");
-    st.name = [src, q].filter(Boolean).join(" • ");
+    st.name = [PNAME, q].filter(Boolean).join(" • ");
     if (line1 || line2) st.title = [line1, line2].filter(Boolean).join("\n");
     return st;
   }
@@ -30,7 +703,7 @@ const _0xa7424a=_0x4a66;(function(_0x589b66,_0x59d20c){const _0x4878ef={_0x38b69
       var orig = module.exports.getStreams;
       module.exports.getStreams = async function(){
         var res = await orig.apply(this, arguments);
-        if (Array.isArray(res)) return res.map(function(s){ return cleanStream(s, ""); });
+        if (Array.isArray(res)) return res.map(cleanStream);
         return res;
       };
     }

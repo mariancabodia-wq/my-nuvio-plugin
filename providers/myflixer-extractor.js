@@ -1,24 +1,156 @@
-#!/usr/bin/env node
+// Watch32 Scraper for Nuvio Local Scrapers
+// React Native compatible version - Standalone (no external dependencies)
 
-const axios = require('axios');
-const cheerio = require('cheerio');
-const { URL } = require('url');
+// Import cheerio-without-node-native for React Native
+const cheerio = require('cheerio-without-node-native');
+console.log('[Watch32] Using cheerio-without-node-native for DOM parsing');
 
-class MyFlixerExtractor {
-    constructor() {
-        this.mainUrl = 'https://watch32.sx';
-        this.videostrUrl = 'https://videostr.net';
+// Constants
+const TMDB_API_KEY = "439c478a771f35c05022f9feabcca01c";
+const MAIN_URL = 'https://watch32.sx';
+const VIDEOSTR_URL = 'https://videostr.net';
+
+/**
+ * Improved title matching utilities for Watch32
+ */
+
+/**
+ * Normalizes a title for better matching
+ * @param {string} title The title to normalize
+ * @returns {string} Normalized title
+ */
+function normalizeTitle(title) {
+    if (!title) return '';
+
+    return title
+        // Convert to lowercase
+        .toLowerCase()
+        // Remove common articles
+        .replace(/\b(the|a|an)\b/g, '')
+        // Normalize punctuation and spaces
+        .replace(/[:\-_]/g, ' ')
+        .replace(/\s+/g, ' ')
+        // Remove special characters but keep alphanumeric and spaces
+        .replace(/[^\w\s]/g, '')
+        .trim();
+}
+
+/**
+ * Calculates similarity score between two titles
+ * @param {string} title1 First title
+ * @param {string} title2 Second title
+ * @returns {number} Similarity score (0-1)
+ */
+function calculateTitleSimilarity(title1, title2) {
+    const norm1 = normalizeTitle(title1);
+    const norm2 = normalizeTitle(title2);
+
+    // Exact match after normalization
+    if (norm1 === norm2) return 1.0;
+
+    // Substring matches
+    if (norm1.includes(norm2) || norm2.includes(norm1)) return 0.9;
+
+    // Word-based similarity
+    const words1 = new Set(norm1.split(/\s+/).filter(w => w.length > 2));
+    const words2 = new Set(norm2.split(/\s+/).filter(w => w.length > 2));
+
+    if (words1.size === 0 || words2.size === 0) return 0;
+
+    const intersection = new Set([...words1].filter(w => words2.has(w)));
+    const union = new Set([...words1, ...words2]);
+
+    return intersection.size / union.size;
+}
+
+/**
+ * Finds the best title match from search results
+ * @param {Array} searchResults Search results array
+ * @param {string} tmdbTitle TMDB title
+ * @param {number} tmdbYear TMDB year
+ * @param {string} mediaType "movie" or "tv"
+ * @returns {Object|null} Best matching result
+ */
+function findBestTitleMatch(searchResults, tmdbTitle, tmdbYear, mediaType) {
+    if (!searchResults || searchResults.length === 0) return null;
+
+    let bestMatch = null;
+    let bestScore = 0;
+
+    for (const result of searchResults) {
+        let score = calculateTitleSimilarity(tmdbTitle, result.title);
+
+        // Year matching bonus/penalty
+        if (tmdbYear && result.year) {
+            const yearDiff = Math.abs(tmdbYear - result.year);
+            if (yearDiff === 0) {
+                score += 0.2; // Exact year match bonus
+            } else if (yearDiff <= 1) {
+                score += 0.1; // Close year match bonus
+            } else if (yearDiff > 5) {
+                score -= 0.3; // Large year difference penalty
+            }
+        }
+
+        // Media type validation (if available)
+        if (mediaType && result.type) {
+            const expectedType = mediaType === 'tv' ? 'tv' : 'movie';
+            const resultType = result.type.toLowerCase();
+            if (resultType.includes(expectedType) || expectedType.includes(resultType)) {
+                score += 0.1; // Type match bonus
+            }
+        }
+
+        if (score > bestScore && score > 0.3) { // Minimum threshold
+            bestScore = score;
+            bestMatch = result;
+        }
     }
 
-    async search(query) {
-        try {
-            const searchUrl = `${this.mainUrl}/search/${query.replace(/\s+/g, '-')}`;
-            console.log(`Searching: ${searchUrl}`);
-            
-            const response = await axios.get(searchUrl);
-            const $ = cheerio.load(response.data);
-            
+    if (bestMatch) {
+        console.log(`[Watch32] Best title match: "${bestMatch.title}" (${bestMatch.year || 'N/A'}) - Score: ${bestScore.toFixed(2)}`);
+    }
+
+    return bestMatch;
+}
+
+// Helper function to make HTTP requests
+function makeRequest(url, options = {}) {
+    const defaultHeaders = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.5',
+        'Connection': 'keep-alive'
+    };
+
+    return fetch(url, {
+        method: options.method || 'GET',
+        headers: { ...defaultHeaders, ...options.headers },
+        ...options
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        return response;
+    })
+    .catch(error => {
+        console.error(`[Watch32] Request failed for ${url}: ${error.message}`);
+        throw error;
+    });
+}
+
+// Search for content
+function searchContent(query) {
+    const searchUrl = `${MAIN_URL}/search/${query.replace(/\s+/g, '-')}`;
+    console.log(`[Watch32] Searching: ${searchUrl}`);
+    
+    return makeRequest(searchUrl)
+        .then(response => response.text())
+        .then(html => {
+            const $ = cheerio.load(html);
             const results = [];
+            
             $('.flw-item').each((i, element) => {
                 const title = $(element).find('h2.film-name > a').attr('title');
                 const link = $(element).find('h2.film-name > a').attr('href');
@@ -27,30 +159,29 @@ class MyFlixerExtractor {
                 if (title && link) {
                     results.push({
                         title,
-                        url: link.startsWith('http') ? link : `${this.mainUrl}${link}`,
+                        url: link.startsWith('http') ? link : `${MAIN_URL}${link}`,
                         poster
                     });
                 }
             });
             
-            console.log('Search results found:');
-            results.forEach((result, index) => {
-                console.log(`${index + 1}. ${result.title}`);
-            });
-            
+            console.log(`[Watch32] Found ${results.length} search results`);
             return results;
-        } catch (error) {
-            console.error('Search error:', error.message);
+        })
+        .catch(error => {
+            console.error(`[Watch32] Search error: ${error.message}`);
             return [];
-        }
-    }
+        });
+}
 
-    async getContentDetails(url) {
-        try {
-            console.log(`Getting content details: ${url}`);
-            const response = await axios.get(url);
-            const $ = cheerio.load(response.data);
-            
+// Get content details (movie or TV series)
+function getContentDetails(url) {
+    console.log(`[Watch32] Getting content details: ${url}`);
+    
+    return makeRequest(url)
+        .then(response => response.text())
+        .then(html => {
+            const $ = cheerio.load(html);
             const contentId = $('.detail_page-watch').attr('data-id');
             const name = $('.detail_page-infor h2.heading-name > a').text();
             const isMovie = url.includes('movie');
@@ -63,53 +194,67 @@ class MyFlixerExtractor {
                 };
             } else {
                 // Get TV series episodes
-                const episodes = [];
-                const seasonsResponse = await axios.get(`${this.mainUrl}/ajax/season/list/${contentId}`);
-                const $seasons = cheerio.load(seasonsResponse.data);
-                
-                for (const season of $seasons('a.ss-item').toArray()) {
-                    const seasonId = $(season).attr('data-id');
-                    const seasonNum = $(season).text().replace('Season ', '');
-                    
-                    const episodesResponse = await axios.get(`${this.mainUrl}/ajax/season/episodes/${seasonId}`);
-                    const $episodes = cheerio.load(episodesResponse.data);
-                    
-                    $episodes('a.eps-item').each((i, episode) => {
-                        const epId = $(episode).attr('data-id');
-                        const title = $(episode).attr('title');
-                        const match = title.match(/Eps (\d+): (.+)/);
+                return makeRequest(`${MAIN_URL}/ajax/season/list/${contentId}`)
+                    .then(response => response.text())
+                    .then(seasonsHtml => {
+                        const $seasons = cheerio.load(seasonsHtml);
+                        const episodes = [];
+                        const seasonPromises = [];
                         
-                        if (match) {
-                            episodes.push({
-                                id: epId,
-                                episode: parseInt(match[1]),
-                                name: match[2],
-                                season: parseInt(seasonNum.replace('Series', '').trim()),
-                                data: `servers/${epId}`
-                            });
-                        }
+                        $seasons('a.ss-item').each((i, season) => {
+                            const seasonId = $(season).attr('data-id');
+                            const seasonNum = $(season).text().replace('Season ', '');
+                            
+                            const episodePromise = makeRequest(`${MAIN_URL}/ajax/season/episodes/${seasonId}`)
+                                .then(response => response.text())
+                                .then(episodesHtml => {
+                                    const $episodes = cheerio.load(episodesHtml);
+                                    
+                                    $episodes('a.eps-item').each((i, episode) => {
+                                        const epId = $(episode).attr('data-id');
+                                        const title = $(episode).attr('title');
+                                        const match = title.match(/Eps (\d+): (.+)/);
+                                        
+                                        if (match) {
+                                            episodes.push({
+                                                id: epId,
+                                                episode: parseInt(match[1]),
+                                                name: match[2],
+                                                season: parseInt(seasonNum.replace('Series', '').trim()),
+                                                data: `servers/${epId}`
+                                            });
+                                        }
+                                    });
+                                });
+                            
+                            seasonPromises.push(episodePromise);
+                        });
+                        
+                        return Promise.all(seasonPromises)
+                            .then(() => ({
+                                type: 'series',
+                                name,
+                                episodes
+                            }));
                     });
-                }
-                
-                return {
-                    type: 'series',
-                    name,
-                    episodes
-                };
             }
-        } catch (error) {
-            console.error('Content details error:', error.message);
+        })
+        .catch(error => {
+            console.error(`[Watch32] Content details error: ${error.message}`);
             return null;
-        }
-    }
+        });
+}
 
-    async getServerLinks(data) {
-        try {
-            console.log(`Getting server links: ${data}`);
-            const response = await axios.get(`${this.mainUrl}/ajax/episode/${data}`);
-            const $ = cheerio.load(response.data);
-            
+// Get server links for content
+function getServerLinks(data) {
+    console.log(`[Watch32] Getting server links: ${data}`);
+    
+    return makeRequest(`${MAIN_URL}/ajax/episode/${data}`)
+        .then(response => response.text())
+        .then(html => {
+            const $ = cheerio.load(html);
             const servers = [];
+            
             $('a.link-item').each((i, element) => {
                 const linkId = $(element).attr('data-linkid') || $(element).attr('data-id');
                 if (linkId) {
@@ -118,41 +263,44 @@ class MyFlixerExtractor {
             });
             
             return servers;
-        } catch (error) {
-            console.error('Server links error:', error.message);
+        })
+        .catch(error => {
+            console.error(`[Watch32] Server links error: ${error.message}`);
             return [];
-        }
-    }
+        });
+}
 
-    async getSourceUrl(linkId) {
-        try {
-            console.log(`Getting source URL for linkId: ${linkId}`);
-            const response = await axios.get(`${this.mainUrl}/ajax/episode/sources/${linkId}`);
-            return response.data.link;
-        } catch (error) {
-            console.error('Source URL error:', error.message);
+// Get source URL from link ID
+function getSourceUrl(linkId) {
+    console.log(`[Watch32] Getting source URL for linkId: ${linkId}`);
+    
+    return makeRequest(`${MAIN_URL}/ajax/episode/sources/${linkId}`)
+        .then(response => response.json())
+        .then(data => data.link)
+        .catch(error => {
+            console.error(`[Watch32] Source URL error: ${error.message}`);
             return null;
-        }
-    }
+        });
+}
 
-    async extractVideostrM3u8(url) {
-        try {
-            console.log(`Extracting from Videostr: ${url}`);
-            
-            const headers = {
-                'Accept': '*/*',
-                'X-Requested-With': 'XMLHttpRequest',
-                'Referer': this.videostrUrl,
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-            };
+// Extract M3U8 from Videostr
+function extractVideostrM3u8(url) {
+    console.log(`[Watch32] Extracting from Videostr: ${url}`);
+    
+    const headers = {
+        'Accept': '*/*',
+        'X-Requested-With': 'XMLHttpRequest',
+        'Referer': VIDEOSTR_URL,
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; Win64; x64) AppleWebKit/537.36'
+    };
 
-            // Extract ID from URL
-            const id = url.split('/').pop().split('?')[0];
-            
-            // Get nonce from embed page
-            const embedResponse = await axios.get(url, { headers });
-            const embedHtml = embedResponse.data;
-            
+    // Extract ID from URL
+    const id = url.split('/').pop().split('?')[0];
+    
+    // Get nonce from embed page
+    return makeRequest(url, { headers })
+        .then(response => response.text())
+        .then(embedHtml => {
             // Try to find 48-character nonce
             let nonce = embedHtml.match(/\b[a-zA-Z0-9]{48}\b/);
             if (nonce) {
@@ -169,317 +317,332 @@ class MyFlixerExtractor {
                 throw new Error('Could not extract nonce');
             }
             
-            console.log(`Extracted nonce: ${nonce}`);
+            console.log(`[Watch32] Extracted nonce: ${nonce}`);
             
             // Get sources from API
-            const apiUrl = `${this.videostrUrl}/embed-1/v3/e-1/getSources?id=${id}&_k=${nonce}`;
-            console.log(`API URL: ${apiUrl}`);
+            const apiUrl = `${VIDEOSTR_URL}/embed-1/v3/e-1/getSources?id=${id}&_k=${nonce}`;
+            console.log(`[Watch32] API URL: ${apiUrl}`);
             
-            const sourcesResponse = await axios.get(apiUrl, { headers });
-            const sourcesData = sourcesResponse.data;
-            
-            if (!sourcesData.sources) {
-                throw new Error('No sources found in response');
-            }
-            
-            let m3u8Url = sourcesData.sources;
-            
-            // Check if sources is already an M3U8 URL
-            if (!m3u8Url.includes('.m3u8')) {
-                console.log('Sources are encrypted, attempting to decrypt...');
-                
-                // Get decryption key
-                const keyResponse = await axios.get('https://raw.githubusercontent.com/yogesh-hacker/MegacloudKeys/refs/heads/main/keys.json');
-                const key = keyResponse.data.vidstr;
-                
-                if (!key) {
-                    throw new Error('Could not get decryption key');
-                }
-                
-                // Decrypt using Google Apps Script
-                const decodeUrl = 'https://script.google.com/macros/s/AKfycbx-yHTwupis_JD0lNzoOnxYcEYeXmJZrg7JeMxYnEZnLBy5V0--UxEvP-y9txHyy1TX9Q/exec';
-                const fullUrl = `${decodeUrl}?encrypted_data=${encodeURIComponent(m3u8Url)}&nonce=${encodeURIComponent(nonce)}&secret=${encodeURIComponent(key)}`;
-                
-                const decryptResponse = await axios.get(fullUrl);
-                const decryptedData = decryptResponse.data;
-                
-                // Extract file URL from decrypted response
-                const fileMatch = decryptedData.match(/"file":"(.*?)"/); 
-                if (fileMatch) {
-                    m3u8Url = fileMatch[1];
-                } else {
-                    throw new Error('Could not extract video URL from decrypted response');
-                }
-            }
-            
-            console.log(`Final M3U8 URL: ${m3u8Url}`);
-            
-            // Filter only megacdn links
-            if (!m3u8Url.includes('megacdn.co')) {
-                console.log('Skipping non-megacdn link');
-                return null;
-            }
-            
-            // Parse master playlist to extract quality streams
-            const qualities = await this.parseM3U8Qualities(m3u8Url);
-            
-            return {
-                m3u8Url,
-                qualities,
-                headers: {
-                    'Referer': 'https://videostr.net/',
-                    'Origin': 'https://videostr.net/'
-                }
-            };
-            
-        } catch (error) {
-            console.error('Videostr extraction error:', error.message);
-            return null;
-        }
-    }
-
-    async parseM3U8Qualities(masterUrl) {
-        try {
-            const response = await axios.get(masterUrl, {
-                headers: {
-                    'Referer': 'https://videostr.net/',
-                    'Origin': 'https://videostr.net/'
-                }
-            });
-            
-            const playlist = response.data;
-            const qualities = [];
-            
-            // Parse M3U8 master playlist
-            const lines = playlist.split('\n');
-            for (let i = 0; i < lines.length; i++) {
-                const line = lines[i].trim();
-                if (line.startsWith('#EXT-X-STREAM-INF:')) {
-                    const nextLine = lines[i + 1]?.trim();
-                    if (nextLine && !nextLine.startsWith('#')) {
-                        // Extract resolution and bandwidth
-                        const resolutionMatch = line.match(/RESOLUTION=(\d+x\d+)/);
-                        const bandwidthMatch = line.match(/BANDWIDTH=(\d+)/);
-                        
-                        const resolution = resolutionMatch ? resolutionMatch[1] : 'Unknown';
-                        const bandwidth = bandwidthMatch ? parseInt(bandwidthMatch[1]) : 0;
-                        
-                        // Determine quality label
-                        let quality = 'Unknown';
-                        if (resolution.includes('1920x1080')) quality = '1080p';
-                        else if (resolution.includes('1280x720')) quality = '720p';
-                        else if (resolution.includes('640x360')) quality = '360p';
-                        else if (resolution.includes('854x480')) quality = '480p';
-                        
-                        qualities.push({
-                            quality,
-                            resolution,
-                            bandwidth,
-                            url: nextLine.startsWith('http') ? nextLine : new URL(nextLine, masterUrl).href
-                        });
+            return makeRequest(apiUrl, { headers })
+                .then(response => response.json())
+                .then(sourcesData => {
+                    console.log('[Watch32] Sources data:', JSON.stringify(sourcesData, null, 2));
+                    
+                    if (!sourcesData.sources || sourcesData.sources.length === 0) {
+                        throw new Error('No sources found in response');
                     }
+                    
+                    // Get the first source file (matching Kotlin logic)
+                    const encoded = sourcesData.sources[0].file;
+                    console.log('[Watch32] Encoded source:', encoded);
+                    
+                    // Check if sources is already an M3U8 URL
+                    if (encoded.includes('.m3u8')) {
+                        console.log('[Watch32] Source is already M3U8 URL');
+                        return encoded;
+                    }
+                    
+                    console.log('[Watch32] Sources are encrypted, attempting to decrypt...');
+                    
+                    // Get decryption key - use 'mega' key like Kotlin version
+                    return makeRequest('https://raw.githubusercontent.com/yogesh-hacker/MegacloudKeys/refs/heads/main/keys.json')
+                        .then(response => response.json())
+                        .then(keyData => {
+                            console.log('[Watch32] Key data:', JSON.stringify(keyData, null, 2));
+                            
+                            const key = keyData.mega; // Use 'mega' key like Kotlin
+                            
+                            if (!key) {
+                                throw new Error('Could not get decryption key (mega)');
+                            }
+                            
+                            console.log('[Watch32] Using mega key for decryption');
+                            
+                            // Decrypt using Google Apps Script - exact same logic as Kotlin
+                            const decodeUrl = 'https://script.google.com/macros/s/AKfycbxHbYHbrGMXYD2-bC-C43D3njIbU-wGiYQuJL61H4vyy6YVXkybMNNEPJNPPuZrD1gRVA/exec';
+                            const fullUrl = `${decodeUrl}?encrypted_data=${encodeURIComponent(encoded)}&nonce=${encodeURIComponent(nonce)}&secret=${encodeURIComponent(key)}`;
+                            
+                            console.log('[Watch32] Decryption URL:', fullUrl);
+                            
+                            return makeRequest(fullUrl)
+                                .then(response => response.text())
+                                .then(decryptedData => {
+                                    console.log('[Watch32] Decrypted response:', decryptedData);
+                                    
+                                    // Extract file URL from decrypted response - exact same regex as Kotlin
+                                    const fileMatch = decryptedData.match(/"file":"(.*?)"/); 
+                                    if (fileMatch) {
+                                        const m3u8Url = fileMatch[1];
+                                        console.log('[Watch32] Extracted M3U8 URL:', m3u8Url);
+                                        return m3u8Url;
+                                    } else {
+                                        throw new Error('Video URL not found in decrypted response');
+                                    }
+                                });
+                        });
+                })
+                .then(finalM3u8Url => {
+                    console.log(`[Watch32] Final M3U8 URL: ${finalM3u8Url}`);
+                    
+                    // Accept both megacdn and other reliable CDN links
+                    if (!finalM3u8Url.includes('megacdn.co') && !finalM3u8Url.includes('akmzed.cloud') && !finalM3u8Url.includes('sunnybreeze')) {
+                        console.log('[Watch32] Skipping unreliable CDN link');
+                        return null;
+                    }
+                    
+                    // Parse master playlist to extract quality streams
+                    return parseM3U8Qualities(finalM3u8Url)
+                        .then(qualities => ({
+                            m3u8Url: finalM3u8Url,
+                            qualities,
+                            headers: {
+                                'Referer': 'https://videostr.net/',
+                                'Origin': 'https://videostr.net/',
+                                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+                            }
+                        }));
+                });
+        })
+        .catch(error => {
+            console.error(`[Watch32] Videostr extraction error: ${error.message}`);
+            return null;
+        });
+}
+
+// Parse M3U8 master playlist to extract qualities
+function parseM3U8Qualities(masterUrl) {
+    return makeRequest(masterUrl, {
+        headers: {
+            'Referer': 'https://videostr.net/',
+            'Origin': 'https://videostr.net/'
+        }
+    })
+    .then(response => response.text())
+    .then(playlist => {
+        const qualities = [];
+        
+        // Parse M3U8 master playlist
+        const lines = playlist.split('\n');
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i].trim();
+            if (line.startsWith('#EXT-X-STREAM-INF:')) {
+                const nextLine = lines[i + 1]?.trim();
+                if (nextLine && !nextLine.startsWith('#')) {
+                    // Extract resolution and bandwidth
+                    const resolutionMatch = line.match(/RESOLUTION=(\d+x\d+)/);
+                    const bandwidthMatch = line.match(/BANDWIDTH=(\d+)/);
+                    
+                    const resolution = resolutionMatch ? resolutionMatch[1] : 'Unknown';
+                    const bandwidth = bandwidthMatch ? parseInt(bandwidthMatch[1]) : 0;
+                    
+                    // Determine quality label
+                    let quality = 'Unknown';
+                    if (resolution.includes('1920x1080')) quality = '1080p';
+                    else if (resolution.includes('1280x720')) quality = '720p';
+                    else if (resolution.includes('640x360')) quality = '360p';
+                    else if (resolution.includes('854x480')) quality = '480p';
+                    
+                    qualities.push({
+                        quality,
+                        resolution,
+                        bandwidth,
+                        url: nextLine.startsWith('http') ? nextLine : new URL(nextLine, masterUrl).href
+                    });
                 }
             }
-            
-            // Sort by bandwidth (highest first)
-            qualities.sort((a, b) => b.bandwidth - a.bandwidth);
-            
-            return qualities;
-        } catch (error) {
-            console.error('Error parsing M3U8 qualities:', error.message);
-            return [];
         }
-    }
+        
+        // Sort by bandwidth (highest first)
+        qualities.sort((a, b) => b.bandwidth - a.bandwidth);
+        
+        return qualities;
+    })
+    .catch(error => {
+        console.error(`[Watch32] Error parsing M3U8 qualities: ${error.message}`);
+        return [];
+    });
+}
 
-    async extractM3u8Links(query, episodeNumber = null, seasonNumber = null) {
-        try {
-            // Search for content
-            const searchResults = await this.search(query);
+// Main scraping function
+function getStreams(tmdbId, mediaType, season, episode) {
+    console.log(`[Watch32] Searching for: ${tmdbId} (${mediaType})`);
+    
+    // First, get movie/TV show details from TMDB
+    const tmdbUrl = `https://api.themoviedb.org/3/${mediaType}/${tmdbId}?api_key=${TMDB_API_KEY}`;
+    
+    return makeRequest(tmdbUrl)
+        .then(response => response.json())
+        .then(tmdbData => {
+            const title = mediaType === 'tv' ? tmdbData.name : tmdbData.title;
+            const year = mediaType === 'tv' ? tmdbData.first_air_date?.substring(0, 4) : tmdbData.release_date?.substring(0, 4);
+            
+            if (!title) {
+                throw new Error('Could not extract title from TMDB response');
+            }
+            
+            console.log(`[Watch32] TMDB Info: "${title}" (${year || 'N/A'})`);
+            
+            // Build search query - use title instead of TMDB ID
+            const query = year ? `${title} ${year}` : title;
+            
+            return searchContent(query).then(searchResults => ({ searchResults, query, tmdbData }));
+        })
+        .then(({ searchResults, query, tmdbData }) => {
             if (searchResults.length === 0) {
-                console.log('No search results found');
+                console.log('[Watch32] No search results found');
                 return [];
             }
             
-            console.log(`Found ${searchResults.length} results`);
+            console.log(`[Watch32] Found ${searchResults.length} results`);
             
-            // Try to find exact match first, then partial match
-            let selectedResult = searchResults.find(result => 
-                result.title.toLowerCase() === query.toLowerCase()
-            );
+            // Use improved title matching
+            const selectedResult = findBestTitleMatch(searchResults, title, year, mediaType);
             
-            if (!selectedResult) {
-                // Look for best partial match (contains all words from query)
-                const queryWords = query.toLowerCase().split(' ');
-                selectedResult = searchResults.find(result => {
-                    const titleLower = result.title.toLowerCase();
-                    return queryWords.every(word => titleLower.includes(word));
-                });
-            }
-            
-            // Fallback to first result if no good match found
-            if (!selectedResult) {
-                selectedResult = searchResults[0];
-            }
-            
-            console.log(`Selected: ${selectedResult.title}`);
+            console.log(`[Watch32] Selected: ${selectedResult.title}`);
             
             // Get content details
-            const contentDetails = await this.getContentDetails(selectedResult.url);
+            return getContentDetails(selectedResult.url).then(contentDetails => ({ contentDetails, tmdbData }));
+        })
+        .then(({ contentDetails, tmdbData }) => {
             if (!contentDetails) {
-                console.log('Could not get content details');
+                console.log('[Watch32] Could not get content details');
                 return [];
             }
             
-            let dataToProcess = [];
+            let itemsToProcess = [];
             
             if (contentDetails.type === 'movie') {
-                dataToProcess.push(contentDetails.data);
+                itemsToProcess.push({ data: contentDetails.data, episodeMeta: null });
             } else {
                 // For TV series, filter by episode/season if specified
                 let episodes = contentDetails.episodes;
                 
-                if (seasonNumber) {
-                    episodes = episodes.filter(ep => ep.season === seasonNumber);
+                if (season) {
+                    episodes = episodes.filter(ep => ep.season === season);
                 }
                 
-                if (episodeNumber) {
-                    episodes = episodes.filter(ep => ep.episode === episodeNumber);
+                if (episode) {
+                    episodes = episodes.filter(ep => ep.episode === episode);
                 }
                 
                 if (episodes.length === 0) {
-                    console.log('No matching episodes found');
+                    console.log('[Watch32] No matching episodes found');
                     return [];
                 }
                 
-                // Use first matching episode or all if no specific episode requested
-                const targetEpisode = episodeNumber ? episodes[0] : episodes[0];
-                console.log(`Selected episode: S${targetEpisode.season}E${targetEpisode.episode} - ${targetEpisode.name}`);
-                dataToProcess.push(targetEpisode.data);
-            }
-            
-            const allM3u8Links = [];
-            
-            // Process all data in parallel
-            const allPromises = [];
-            
-            for (const data of dataToProcess) {
-                // Get server links
-                const serverLinksPromise = this.getServerLinks(data).then(async (serverLinks) => {
-                    console.log(`Found ${serverLinks.length} servers`);
-                    
-                    // Process all server links in parallel
-                    const linkPromises = serverLinks.map(async (linkId) => {
-                        try {
-                            // Get source URL
-                            const sourceUrl = await this.getSourceUrl(linkId);
-                            if (!sourceUrl) return null;
-                            
-                            console.log(`Source URL: ${sourceUrl}`);
-                            
-                            // Check if it's a videostr URL
-                            if (sourceUrl.includes('videostr.net')) {
-                                const result = await this.extractVideostrM3u8(sourceUrl);
-                                if (result) {
-                                    return {
-                                        source: 'videostr',
-                                        m3u8Url: result.m3u8Url,
-                                        qualities: result.qualities,
-                                        headers: result.headers
-                                    };
-                                }
-                            }
-                            return null;
-                        } catch (error) {
-                            console.error(`Error processing link ${linkId}:`, error.message);
-                            return null;
-                        }
-                    });
-                    
-                    return Promise.all(linkPromises);
+                // Process all matching episodes in parallel
+                episodes.forEach(ep => {
+                    console.log(`[Watch32] Queue episode: S${ep.season}E${ep.episode} - ${ep.name}`);
+                    itemsToProcess.push({ data: ep.data, episodeMeta: ep });
                 });
-                
-                allPromises.push(serverLinksPromise);
             }
             
-            // Wait for all promises to complete
-            const results = await Promise.all(allPromises);
+            // Process all data
+            const allPromises = itemsToProcess.map(item => {
+                return getServerLinks(item.data)
+                    .then(serverLinks => {
+                        console.log(`[Watch32] Found ${serverLinks.length} servers`);
+                        
+                        // Process all server links
+                        const linkPromises = serverLinks.map(linkId => {
+                            return getSourceUrl(linkId)
+                                .then(sourceUrl => {
+                                    if (!sourceUrl) return null;
+                                    
+                                    console.log(`[Watch32] Source URL: ${sourceUrl}`);
+                                    
+                                    // Check if it's a videostr URL
+                                    if (sourceUrl.includes('videostr.net')) {
+                                        return extractVideostrM3u8(sourceUrl);
+                                    }
+                                    return null;
+                                })
+                                .catch(error => {
+                                    console.error(`[Watch32] Error processing link ${linkId}: ${error.message}`);
+                                    return null;
+                                });
+                        });
+                        
+                        return Promise.all(linkPromises);
+                    })
+                    .then(results => ({ results, episodeMeta: item.episodeMeta }));
+            });
             
+            return Promise.all(allPromises).then(resultsWithMeta => ({ resultsWithMeta, tmdbData, contentDetails }));
+        })
+        .then(({ resultsWithMeta, tmdbData, contentDetails }) => {
             // Flatten and filter results
-            for (const serverResults of results) {
+            const allM3u8Links = [];
+            for (const item of resultsWithMeta) {
+                const serverResults = item.results;
                 for (const result of serverResults) {
                     if (result) {
-                        allM3u8Links.push(result);
+                        allM3u8Links.push({ link: result, episodeMeta: item.episodeMeta });
                     }
                 }
             }
             
-            return allM3u8Links;
+            // Build title with year and episode info
+            const title = mediaType === 'tv' ? tmdbData.name : tmdbData.title;
+            const year = mediaType === 'tv' ? tmdbData.first_air_date?.substring(0, 4) : tmdbData.release_date?.substring(0, 4);
             
-        } catch (error) {
-            console.error('Extraction error:', error.message);
-            return [];
-        }
-    }
-}
-
-// CLI usage
-if (require.main === module) {
-    const args = process.argv.slice(2);
-    
-    if (args.length === 0) {
-        console.log('Usage: node myflixer-extractor.js "<search query>" [episode] [season]');
-        console.log('Examples:');
-        console.log('  node myflixer-extractor.js "Avengers Endgame"');
-        console.log('  node myflixer-extractor.js "Breaking Bad" 1 1  # Season 1, Episode 1');
-        process.exit(1);
-    }
-    
-    const query = args[0];
-    const episode = args[1] ? parseInt(args[1]) : null;
-    const season = args[2] ? parseInt(args[2]) : null;
-    
-    const extractor = new MyFlixerExtractor();
-    
-    extractor.extractM3u8Links(query, episode, season)
-        .then(links => {
-            if (links.length === 0) {
-                console.log('No M3U8 links found');
-            } else {
-                console.log('\n=== EXTRACTED M3U8 LINKS ===');
-                links.forEach((link, index) => {
-                    console.log(`\nLink ${index + 1}:`);
-                    console.log(`Source: ${link.source}`);
-                    console.log(`Master M3U8 URL: ${link.m3u8Url}`);
-                    console.log(`Headers: ${JSON.stringify(link.headers, null, 2)}`);
-                    
-                    if (link.qualities && link.qualities.length > 0) {
-                        console.log('Available Qualities:');
-                        link.qualities.forEach((quality, qIndex) => {
-                            console.log(`  ${qIndex + 1}. ${quality.quality} (${quality.resolution}) - ${Math.round(quality.bandwidth/1000)}kbps`);
-                            console.log(`     URL: ${quality.url}`);
+            // Convert to Nuvio format
+            const formattedLinks = [];
+            
+            allM3u8Links.forEach(item => {
+                const link = item.link;
+                const episodeMeta = item.episodeMeta;
+                let perItemTitle = `${title} (${year || 'N/A'})`;
+                if (mediaType === 'tv' && episodeMeta) {
+                    perItemTitle += ` - S${episodeMeta.season}E${episodeMeta.episode}`;
+                }
+                if (link.qualities && link.qualities.length > 0) {
+                    link.qualities.forEach(quality => {
+                        formattedLinks.push({
+                            name: `Watch32 - ${quality.quality}`,
+                            title: perItemTitle,
+                            url: quality.url,
+                            quality: quality.quality,
+                            headers: link.headers || {},
+                            subtitles: []
                         });
-                    }
-                });
-            }
+                    });
+                } else {
+                    // Skip unknown quality links
+                    console.log('[Watch32] Skipping unknown quality link');
+                }
+            });
+            
+            console.log(`[Watch32] Total found: ${formattedLinks.length} streams`);
+            return formattedLinks;
         })
         .catch(error => {
-            console.error('Error:', error.message);
-            process.exit(1);
+            console.error(`[Watch32] Scraping error: ${error.message}`);
+            return [];
+        })
+        .catch(error => {
+            console.error(`[Watch32] TMDB API error: ${error.message}`);
+            return [];
         });
 }
 
-module.exports = MyFlixerExtractor;
+// Export the main function
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { getStreams };
+} else {
+    // For React Native environment
+    global.Watch32ScraperModule = { getStreams };
+}
 /* === AUTO CLEAN STYLE FORMATTER === */
 (function(){
+  var PNAME = "Myflixer-extractor";
   function stripEmoji(s){ return (s||"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "").replace(/\s+/g, " ").trim(); }
-  function cleanStream(st, fallbackName){
+  function cleanStream(st){
     if (!st || typeof st !== "object") return st;
     var raw = stripEmoji((st.name || "") + " " + (st.title || ""));
     var q = st.quality || (raw.match(/(2160p|4k|1080p|720p|480p)/i) || [""])[0].toUpperCase();
     if (q === "4K") q = "2160p";
     var size = st.size || (raw.match(/\d+(?:\.\d+)?\s*(?:GB|MB)/i) || [""])[0];
-    var src = stripEmoji(st.provider || st.name || fallbackName || "Stream").split(/[|\n•]/)[0].trim();
-    if (src.length > 24) src = fallbackName || "Stream";
     var tags = [];
     ["WEB-DL","BluRay","HDR10","DV","SDR","HEVC","H.265","H.264","x265","x264","DDP5.1","DDP 5.1","Atmos","AAC"].forEach(function(t){
       if (new RegExp(t.replace(".", "\\."), "i").test(raw) && tags.indexOf(t) === -1) tags.push(t);
@@ -490,7 +653,7 @@ module.exports = MyFlixerExtractor;
     });
     var line1 = [q, langs.join(", "), size].filter(Boolean).join(" • ");
     var line2 = tags.slice(0, 4).join(" • ");
-    st.name = [src, q].filter(Boolean).join(" • ");
+    st.name = [PNAME, q].filter(Boolean).join(" • ");
     if (line1 || line2) st.title = [line1, line2].filter(Boolean).join("\n");
     return st;
   }
@@ -499,7 +662,7 @@ module.exports = MyFlixerExtractor;
       var orig = module.exports.getStreams;
       module.exports.getStreams = async function(){
         var res = await orig.apply(this, arguments);
-        if (Array.isArray(res)) return res.map(function(s){ return cleanStream(s, ""); });
+        if (Array.isArray(res)) return res.map(cleanStream);
         return res;
       };
     }

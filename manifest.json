@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "name": "My Custom Nuvio Repo",
-  "version": "1.2.0",
-  "description": "Personal deduplicated Nuvio plugin repo",
+  "version": "1.4.0",
+  "description": "Personal merged & deduplicated Nuvio plugin repo",
   "providers": [
     {
       "id": "moviesdrive",
@@ -1957,30 +1957,6 @@
       ]
     },
     {
-      "id": "vidnest-anime",
-      "name": "VidnestAnime",
-      "description": "Vidnest anime streaming with TMDB→AniList mapping and 5 servers (hindi, satoru, miko, pahe, anya)",
-      "version": "1.0.0",
-      "author": "Nuvio Team",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/vidnest-anime.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://vidnest.fun/favicon.ico",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "ja"
-      ],
-      "limited": true,
-      "notes": "Automatically maps TMDB IDs to AniList. Supports sub/dub."
-    },
-    {
       "id": "cinevibe",
       "name": "Cinevibe",
       "description": "Cinevibe (Movies)",
@@ -2019,110 +1995,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=wecima.show&sz=128",
       "contentLanguage": [
         "ar"
-      ]
-    },
-    {
-      "id": "desicinemas",
-      "name": "Desicinemas",
-      "description": "Desicinemas Hindi/Punjabi/Bollywood movie site",
-      "version": "1.0.1",
-      "author": "CENSORED",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/desicinemas.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://i.imgur.com/F3WrxGV.png",
-      "contentLanguage": [
-        "hi",
-        "pa"
-      ]
-    },
-    {
-      "id": "dudefilms",
-      "name": "DudeFilms",
-      "description": "DudeFilms Hindi/Bollywood/South Indian movie & series site",
-      "version": "1.0.1",
-      "author": "CENSORED",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/dudefilms.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://i.imgur.com/BLZpHSI.png",
-      "contentLanguage": [
-        "hi",
-        "en"
-      ]
-    },
-    {
-      "id": "vidking",
-      "name": "Vidking",
-      "description": "Vidking TMDB-id-based movie & TV streaming with quality, estimated size and subtitles",
-      "version": "1.0.1",
-      "author": "CENSORED",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/vidking.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://i.imgur.com/GBwpv4Y.png",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
-      "id": "vidcore",
-      "name": "VidCore",
-      "description": "VidCore TMDB-id-based movie & TV embed streaming across a multi-mirror pool with real quality and size",
-      "version": "1.0.1",
-      "author": "CENSORED",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/vidcore.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://i.imgur.com/c0tpWjk.png",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
-      "id": "rivestream",
-      "name": "RiveStream",
-      "description": "RiveStream TMDB-id-based movie & TV streaming across 13 backend services with real quality and size",
-      "version": "1.0.0",
-      "author": "CENSORED",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/rivestream.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://PLACEHOLDER-UPLOAD-LOGO.example/rivestream.png",
-      "contentLanguage": [
-        "en"
       ]
     },
     {
@@ -2189,27 +2061,6 @@
       ]
     },
     {
-      "id": "watch32",
-      "name": "Watch32",
-      "description": "Auto-generated description for Watch32",
-      "version": "1.0.0",
-      "author": "Michat88",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/watch32.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://via.placeholder.com/150",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
       "id": "xprime",
       "name": "Xprime",
       "description": "Auto-generated description for Xprime",
@@ -2220,27 +2071,6 @@
         "tv"
       ],
       "filename": "providers/xprime.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://via.placeholder.com/150",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
-      "id": "adimoviebox",
-      "name": "Adimoviebox",
-      "description": "Auto-generated description for Adimoviebox",
-      "version": "1.0.0",
-      "author": "Michat88",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/adimoviebox.js",
       "enabled": true,
       "formats": [
         "mp4",
@@ -2315,30 +2145,6 @@
       ]
     },
     {
-      "id": "hindmovie",
-      "name": "HindMovie",
-      "description": "Dual Audio Movies & Series from hindmovie.icu",
-      "version": "1.0.0",
-      "author": "piratezoro9",
-      "supportedTypes": [
-        "movie",
-        "tv",
-        "series"
-      ],
-      "filename": "providers/hindmovie.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "mkv",
-        "m3u8"
-      ],
-      "logo": "https://hindmovie.icu/wp-content/themes/generate-pro/images/favicon.ico",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ]
-    },
-    {
       "id": "brellor",
       "name": "Brellor.",
       "description": "Internet Archive • Classic/Vintage",
@@ -2407,32 +2213,6 @@
       ]
     },
     {
-      "id": "durnel",
-      "name": "Durnel.",
-      "description": "CTGMovies • 1080p • Mainstream • Regional",
-      "version": "3.2.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/durnel.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "mkv",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "bn",
-        "hi",
-        "ja",
-        "ko"
-      ]
-    },
-    {
       "id": "esvyl",
       "name": "Esvyl.",
       "description": "VidBolt • 1080p • Mainstream • Anime",
@@ -2443,27 +2223,6 @@
         "tv"
       ],
       "filename": "providers/esvyl.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
-      "id": "evyrith",
-      "name": "Evyrith.",
-      "description": "Vidrock • 1080p • Mainstream",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/evyrith.js",
       "enabled": true,
       "formats": [
         "mp4",
@@ -2586,99 +2345,6 @@
       ]
     },
     {
-      "id": "fyron",
-      "name": "Fyron.",
-      "description": "KissKH • K-Drama • Anime",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/fyron.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "zh",
-        "ko"
-      ]
-    },
-    {
-      "id": "gravix",
-      "name": "Gravix.",
-      "description": "AnimeWorld • Multi Dub • Anime",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/gravix.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "ja",
-        "hi",
-        "te",
-        "ta"
-      ]
-    },
-    {
-      "id": "haylox",
-      "name": "Haylox.",
-      "description": "Vidlink • 1080p • Mainstream",
-      "version": "2.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/haylox.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
-      "id": "hexion",
-      "name": "Hexion.",
-      "description": "4kHdHub • Up-to 4k • Multi-lang",
-      "version": "1.5.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/hexion.js",
-      "enabled": true,
-      "formats": [
-        "mkv",
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "hasSettings": true
-    },
-    {
       "id": "ilvyrel",
       "name": "Ilvyrel.",
       "description": "ToonWorld4All • Multi Dub • Anime",
@@ -2749,53 +2415,6 @@
       ]
     },
     {
-      "id": "karnis",
-      "name": "Karnis.",
-      "description": "Castle • 1080p • Mainstream • Regional",
-      "version": "1.6.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/karnis.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "disabledPlatforms": [
-        "ios"
-      ]
-    },
-    {
-      "id": "kethrax",
-      "name": "Kethrax.",
-      "description": "VixSrc • Italian & English",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/kethrax.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "it"
-      ]
-    },
-    {
       "id": "kryxalia",
       "name": "Kryxalia.",
       "description": "Vidly • Up-to 4k • Mainstream • Regional",
@@ -2812,28 +2431,6 @@
       "logo": "",
       "contentLanguage": [
         "en"
-      ]
-    },
-    {
-      "id": "lenyr",
-      "name": "Lenyr.",
-      "description": "AniZone • Multi Dub • Anime",
-      "version": "2.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/lenyr.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "jp"
       ]
     },
     {
@@ -2858,52 +2455,6 @@
         "en",
         "hi"
       ]
-    },
-    {
-      "id": "maelith",
-      "name": "Maelith.",
-      "description": "Mapple • Up-to 2160p • Mainstream",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/maelith.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
-      "id": "mavonyx",
-      "name": "Mavonyx.",
-      "description": "MovieBox • Up-to 4k • Multi Dub",
-      "version": "1.7.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/mavonyx.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8",
-        "mpd"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "bn"
-      ],
-      "hasSettings": true
     },
     {
       "id": "noctyx",
@@ -2950,30 +2501,6 @@
         "en"
       ],
       "hasSettings": true
-    },
-    {
-      "id": "nyxora",
-      "name": "Nyxora.",
-      "description": "VidFast • 1080p • Mainstream",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/nyxora.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8",
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "bn"
-      ]
     },
     {
       "id": "onyxia",
@@ -3049,56 +2576,6 @@
       ]
     },
     {
-      "id": "praxiel",
-      "name": "Praxiel.",
-      "description": "Re:ANIME • Sub/Dub • Anime",
-      "version": "1.2.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/praxiel.js",
-      "enabled": true,
-      "formats": [
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "ja"
-      ],
-      "hasSettings": true
-    },
-    {
-      "id": "pynvix",
-      "name": "Pynvix.",
-      "description": "ShowBox • Up-to 4k • Requires Setup",
-      "version": "1.8.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/pynvix.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4",
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "bn",
-        "hi",
-        "ja",
-        "pt",
-        "ar"
-      ],
-      "hasSettings": true
-    },
-    {
       "id": "qorva",
       "name": "Qorva.",
       "description": "KatWorld • 1080p • K-Drama",
@@ -3119,55 +2596,6 @@
         "en",
         "hi",
         "kr"
-      ]
-    },
-    {
-      "id": "quinox",
-      "name": "Quinox.",
-      "description": "VidNest • 1080p • Mainstream • Anime",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/quinox.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "es",
-        "ja",
-        "ta",
-        "te"
-      ]
-    },
-    {
-      "id": "qyrvaen",
-      "name": "Qyrvaen.",
-      "description": "Provider: HDHub4u | Multi-lang",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/qyrvaen.js",
-      "enabled": true,
-      "formats": [
-        "mkv",
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi"
       ]
     },
     {
@@ -3352,33 +2780,6 @@
       ]
     },
     {
-      "id": "vornix",
-      "name": "Vornix.",
-      "description": "MoviesDrive • Up-to 4k • Mainstream • Regional",
-      "version": "1.8.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/vornix.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4",
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "bn",
-        "hi",
-        "pt",
-        "ta",
-        "te"
-      ]
-    },
-    {
       "id": "vyranel",
       "name": "Vyranel.",
       "description": "AnimeCube • Donghua",
@@ -3467,53 +2868,6 @@
         "en",
         "jp"
       ]
-    },
-    {
-      "id": "xylos",
-      "name": "Xylos.",
-      "description": "AniKage • Sub/Dub • Anime",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv",
-        "series"
-      ],
-      "filename": "providers/xylos.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "mkv",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "jp"
-      ]
-    },
-    {
-      "id": "zyrvael",
-      "name": "Zyrvael.",
-      "description": "Anikoto • Sub/Dub • Anime",
-      "version": "1.3.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/zyrvael.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "ja"
-      ],
-      "hasSettings": true
     }
   ],
   "scrapers": [
@@ -5470,30 +4824,6 @@
       ]
     },
     {
-      "id": "vidnest-anime",
-      "name": "VidnestAnime",
-      "description": "Vidnest anime streaming with TMDB→AniList mapping and 5 servers (hindi, satoru, miko, pahe, anya)",
-      "version": "1.0.0",
-      "author": "Nuvio Team",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/vidnest-anime.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://vidnest.fun/favicon.ico",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "ja"
-      ],
-      "limited": true,
-      "notes": "Automatically maps TMDB IDs to AniList. Supports sub/dub."
-    },
-    {
       "id": "cinevibe",
       "name": "Cinevibe",
       "description": "Cinevibe (Movies)",
@@ -5532,110 +4862,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=wecima.show&sz=128",
       "contentLanguage": [
         "ar"
-      ]
-    },
-    {
-      "id": "desicinemas",
-      "name": "Desicinemas",
-      "description": "Desicinemas Hindi/Punjabi/Bollywood movie site",
-      "version": "1.0.1",
-      "author": "CENSORED",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/desicinemas.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://i.imgur.com/F3WrxGV.png",
-      "contentLanguage": [
-        "hi",
-        "pa"
-      ]
-    },
-    {
-      "id": "dudefilms",
-      "name": "DudeFilms",
-      "description": "DudeFilms Hindi/Bollywood/South Indian movie & series site",
-      "version": "1.0.1",
-      "author": "CENSORED",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/dudefilms.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://i.imgur.com/BLZpHSI.png",
-      "contentLanguage": [
-        "hi",
-        "en"
-      ]
-    },
-    {
-      "id": "vidking",
-      "name": "Vidking",
-      "description": "Vidking TMDB-id-based movie & TV streaming with quality, estimated size and subtitles",
-      "version": "1.0.1",
-      "author": "CENSORED",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/vidking.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://i.imgur.com/GBwpv4Y.png",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
-      "id": "vidcore",
-      "name": "VidCore",
-      "description": "VidCore TMDB-id-based movie & TV embed streaming across a multi-mirror pool with real quality and size",
-      "version": "1.0.1",
-      "author": "CENSORED",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/vidcore.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://i.imgur.com/c0tpWjk.png",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
-      "id": "rivestream",
-      "name": "RiveStream",
-      "description": "RiveStream TMDB-id-based movie & TV streaming across 13 backend services with real quality and size",
-      "version": "1.0.0",
-      "author": "CENSORED",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/rivestream.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://PLACEHOLDER-UPLOAD-LOGO.example/rivestream.png",
-      "contentLanguage": [
-        "en"
       ]
     },
     {
@@ -5702,27 +4928,6 @@
       ]
     },
     {
-      "id": "watch32",
-      "name": "Watch32",
-      "description": "Auto-generated description for Watch32",
-      "version": "1.0.0",
-      "author": "Michat88",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/watch32.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://via.placeholder.com/150",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
       "id": "xprime",
       "name": "Xprime",
       "description": "Auto-generated description for Xprime",
@@ -5733,27 +4938,6 @@
         "tv"
       ],
       "filename": "providers/xprime.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://via.placeholder.com/150",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
-      "id": "adimoviebox",
-      "name": "Adimoviebox",
-      "description": "Auto-generated description for Adimoviebox",
-      "version": "1.0.0",
-      "author": "Michat88",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/adimoviebox.js",
       "enabled": true,
       "formats": [
         "mp4",
@@ -5828,30 +5012,6 @@
       ]
     },
     {
-      "id": "hindmovie",
-      "name": "HindMovie",
-      "description": "Dual Audio Movies & Series from hindmovie.icu",
-      "version": "1.0.0",
-      "author": "piratezoro9",
-      "supportedTypes": [
-        "movie",
-        "tv",
-        "series"
-      ],
-      "filename": "providers/hindmovie.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "mkv",
-        "m3u8"
-      ],
-      "logo": "https://hindmovie.icu/wp-content/themes/generate-pro/images/favicon.ico",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ]
-    },
-    {
       "id": "brellor",
       "name": "Brellor.",
       "description": "Internet Archive • Classic/Vintage",
@@ -5920,32 +5080,6 @@
       ]
     },
     {
-      "id": "durnel",
-      "name": "Durnel.",
-      "description": "CTGMovies • 1080p • Mainstream • Regional",
-      "version": "3.2.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/durnel.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "mkv",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "bn",
-        "hi",
-        "ja",
-        "ko"
-      ]
-    },
-    {
       "id": "esvyl",
       "name": "Esvyl.",
       "description": "VidBolt • 1080p • Mainstream • Anime",
@@ -5956,27 +5090,6 @@
         "tv"
       ],
       "filename": "providers/esvyl.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
-      "id": "evyrith",
-      "name": "Evyrith.",
-      "description": "Vidrock • 1080p • Mainstream",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/evyrith.js",
       "enabled": true,
       "formats": [
         "mp4",
@@ -6099,99 +5212,6 @@
       ]
     },
     {
-      "id": "fyron",
-      "name": "Fyron.",
-      "description": "KissKH • K-Drama • Anime",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/fyron.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "zh",
-        "ko"
-      ]
-    },
-    {
-      "id": "gravix",
-      "name": "Gravix.",
-      "description": "AnimeWorld • Multi Dub • Anime",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/gravix.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "ja",
-        "hi",
-        "te",
-        "ta"
-      ]
-    },
-    {
-      "id": "haylox",
-      "name": "Haylox.",
-      "description": "Vidlink • 1080p • Mainstream",
-      "version": "2.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/haylox.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
-      "id": "hexion",
-      "name": "Hexion.",
-      "description": "4kHdHub • Up-to 4k • Multi-lang",
-      "version": "1.5.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/hexion.js",
-      "enabled": true,
-      "formats": [
-        "mkv",
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "hasSettings": true
-    },
-    {
       "id": "ilvyrel",
       "name": "Ilvyrel.",
       "description": "ToonWorld4All • Multi Dub • Anime",
@@ -6262,53 +5282,6 @@
       ]
     },
     {
-      "id": "karnis",
-      "name": "Karnis.",
-      "description": "Castle • 1080p • Mainstream • Regional",
-      "version": "1.6.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/karnis.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "disabledPlatforms": [
-        "ios"
-      ]
-    },
-    {
-      "id": "kethrax",
-      "name": "Kethrax.",
-      "description": "VixSrc • Italian & English",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/kethrax.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "it"
-      ]
-    },
-    {
       "id": "kryxalia",
       "name": "Kryxalia.",
       "description": "Vidly • Up-to 4k • Mainstream • Regional",
@@ -6325,28 +5298,6 @@
       "logo": "",
       "contentLanguage": [
         "en"
-      ]
-    },
-    {
-      "id": "lenyr",
-      "name": "Lenyr.",
-      "description": "AniZone • Multi Dub • Anime",
-      "version": "2.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/lenyr.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "jp"
       ]
     },
     {
@@ -6371,52 +5322,6 @@
         "en",
         "hi"
       ]
-    },
-    {
-      "id": "maelith",
-      "name": "Maelith.",
-      "description": "Mapple • Up-to 2160p • Mainstream",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/maelith.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
-      "id": "mavonyx",
-      "name": "Mavonyx.",
-      "description": "MovieBox • Up-to 4k • Multi Dub",
-      "version": "1.7.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/mavonyx.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8",
-        "mpd"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "bn"
-      ],
-      "hasSettings": true
     },
     {
       "id": "noctyx",
@@ -6463,30 +5368,6 @@
         "en"
       ],
       "hasSettings": true
-    },
-    {
-      "id": "nyxora",
-      "name": "Nyxora.",
-      "description": "VidFast • 1080p • Mainstream",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/nyxora.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8",
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "bn"
-      ]
     },
     {
       "id": "onyxia",
@@ -6562,56 +5443,6 @@
       ]
     },
     {
-      "id": "praxiel",
-      "name": "Praxiel.",
-      "description": "Re:ANIME • Sub/Dub • Anime",
-      "version": "1.2.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/praxiel.js",
-      "enabled": true,
-      "formats": [
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "ja"
-      ],
-      "hasSettings": true
-    },
-    {
-      "id": "pynvix",
-      "name": "Pynvix.",
-      "description": "ShowBox • Up-to 4k • Requires Setup",
-      "version": "1.8.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/pynvix.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4",
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "bn",
-        "hi",
-        "ja",
-        "pt",
-        "ar"
-      ],
-      "hasSettings": true
-    },
-    {
       "id": "qorva",
       "name": "Qorva.",
       "description": "KatWorld • 1080p • K-Drama",
@@ -6632,55 +5463,6 @@
         "en",
         "hi",
         "kr"
-      ]
-    },
-    {
-      "id": "quinox",
-      "name": "Quinox.",
-      "description": "VidNest • 1080p • Mainstream • Anime",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/quinox.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "es",
-        "ja",
-        "ta",
-        "te"
-      ]
-    },
-    {
-      "id": "qyrvaen",
-      "name": "Qyrvaen.",
-      "description": "Provider: HDHub4u | Multi-lang",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/qyrvaen.js",
-      "enabled": true,
-      "formats": [
-        "mkv",
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi"
       ]
     },
     {
@@ -6865,33 +5647,6 @@
       ]
     },
     {
-      "id": "vornix",
-      "name": "Vornix.",
-      "description": "MoviesDrive • Up-to 4k • Mainstream • Regional",
-      "version": "1.8.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/vornix.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4",
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "bn",
-        "hi",
-        "pt",
-        "ta",
-        "te"
-      ]
-    },
-    {
       "id": "vyranel",
       "name": "Vyranel.",
       "description": "AnimeCube • Donghua",
@@ -6980,53 +5735,6 @@
         "en",
         "jp"
       ]
-    },
-    {
-      "id": "xylos",
-      "name": "Xylos.",
-      "description": "AniKage • Sub/Dub • Anime",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv",
-        "series"
-      ],
-      "filename": "providers/xylos.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "mkv",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "jp"
-      ]
-    },
-    {
-      "id": "zyrvael",
-      "name": "Zyrvael.",
-      "description": "Anikoto • Sub/Dub • Anime",
-      "version": "1.3.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/zyrvael.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "ja"
-      ],
-      "hasSettings": true
     }
   ]
 }
