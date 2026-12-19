@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "name": "My Custom Nuvio Repo",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Personal merged & deduplicated Nuvio plugin repo",
   "providers": [
     {
@@ -894,28 +894,6 @@
       ]
     },
     {
-      "id": "anime-sama",
-      "name": "🐍 Anime-Sama",
-      "description": "Watch AnimeSama France",
-      "version": "1.1.27",
-      "author": "Gowaru",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/anime-sama.js",
-      "enabled": true,
-      "hasSettings": true,
-      "formats": [
-        "mp4",
-        "mkv"
-      ],
-      "logo": "https://i.postimg.cc/tgYt2pYG/animesama.png",
-      "contentLanguage": [
-        "fr"
-      ]
-    },
-    {
       "id": "allmovieland",
       "name": "AllMovieLand",
       "description": "AllMovieLand streaming provider with multi-language support",
@@ -1100,31 +1078,6 @@
       "contentLanguage": [
         "en",
         "es"
-      ]
-    },
-    {
-      "id": "einthusan",
-      "name": "Einthustan",
-      "description": "1080p Movies in Multi-Lang",
-      "version": "1.0.0",
-      "author": "✮☆[D3ADLY]☆✮",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/einthusan.js",
-      "enabled": true,
-      "hasSettings": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://i.postimg.cc/QCFYLyRR/einthusan.png",
-      "contentLanguage": [
-        "hi",
-        "ta",
-        "te",
-        "ba"
       ]
     },
     {
@@ -1778,54 +1731,6 @@
       ]
     },
     {
-      "id": "onlykdrama",
-      "name": "🫰 OnlyKDrama",
-      "description": "Asian Drama",
-      "version": "1.0.0",
-      "author": "Moiz Ahmed + Codex",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/onlykdrama.js",
-      "enabled": true,
-      "hasSettings": true,
-      "formats": [
-        "mp4",
-        "mkv",
-        "m3u8"
-      ],
-      "logo": "https://i.postimg.cc/dtX84Gqc/onlykdrama.jpg",
-      "contentLanguage": [
-        "ko"
-      ]
-    },
-    {
-      "id": "kisskh",
-      "name": "💋 Kisskh",
-      "description": "Streams Korean dramas and movies from onlykdrama.top",
-      "version": "1.0.0",
-      "author": "Michat88",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/kisskh.js",
-      "enabled": true,
-      "hasSettings": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://i.postimg.cc/2yLnTzPP/kisskh.jpg",
-      "contentLanguage": [
-        "ko",
-        "ch",
-        "ja",
-        "th"
-      ]
-    },
-    {
       "id": "mapple",
       "name": "Mapple",
       "description": "Mapple multi-hoster movies and TV streaming with PoW session verification and direct HLS streams",
@@ -1868,28 +1773,6 @@
       ]
     },
     {
-      "id": "dvdplay",
-      "name": "DVDPlay",
-      "description": "DVDPlay direct download links with HubCloud extraction",
-      "version": "1.0.2",
-      "author": "Nuvio Team",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/dvdplay.js",
-      "enabled": true,
-      "formats": [
-        "mkv"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=dvdplay.com&sz=128",
-      "contentLanguage": [
-        "mal",
-        "tam",
-        "hin"
-      ]
-    },
-    {
       "id": "yflix",
       "name": "YFlix",
       "description": "YFlix streaming",
@@ -1909,30 +1792,6 @@
       "logo": "https://yflix.to/assets/uploads/2f505f3de3c99889c1a72557f3e3714fc0c457b0.png",
       "contentLanguage": [
         "en"
-      ]
-    },
-    {
-      "id": "mallumv",
-      "name": "MalluMV",
-      "description": "MalluMV direct links with support for Tamil, Telugu, Hindi, Malayalam, and Kannada movies",
-      "version": "1.0.1",
-      "author": "Nuvio Team",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "providers/mallumv.js",
-      "enabled": true,
-      "formats": [
-        "mkv",
-        "mp4"
-      ],
-      "logo": "https://mallumv.life/favicon.ico",
-      "contentLanguage": [
-        "ta",
-        "te",
-        "hi",
-        "ml",
-        "kn"
       ]
     },
     {
@@ -1974,27 +1833,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=cinevibe.online&sz=128",
       "contentLanguage": [
         "en"
-      ]
-    },
-    {
-      "id": "mycima",
-      "name": "MyCima",
-      "description": "Arabic streaming provider with movies, series and anime",
-      "version": "1.0.0",
-      "author": "Nuvio Team",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/mycima.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=wecima.show&sz=128",
-      "contentLanguage": [
-        "ar"
       ]
     },
     {
@@ -2124,27 +1962,6 @@
       ]
     },
     {
-      "id": "hdfilme",
-      "name": "HDFilme",
-      "description": "German TV series & movies from hdfilme.win via meinecloud",
-      "version": "1.0.0",
-      "author": "krimek",
-      "supportedTypes": [
-        "movie",
-        "tv",
-        "series"
-      ],
-      "filename": "providers/hdfilme.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://hdfilme.win/templates/hdfilme/images/logo-hdfilme.svg",
-      "contentLanguage": [
-        "de"
-      ]
-    },
-    {
       "id": "brellor",
       "name": "Brellor.",
       "description": "Internet Archive • Classic/Vintage",
@@ -2162,54 +1979,6 @@
       "logo": "",
       "contentLanguage": [
         "en"
-      ]
-    },
-    {
-      "id": "bdix-cf",
-      "name": "Circle FTP.",
-      "description": "BDIX • 1080p • Mainstream • Regional",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/bdix-cf.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8",
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "bn"
-      ]
-    },
-    {
-      "id": "bdix-df",
-      "name": "DhakaFlix FTP.",
-      "description": "BDIX • Up-to 2160p • Mainstream • Regional",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/bdix-df.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8",
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "bn"
       ]
     },
     {
@@ -2273,30 +2042,6 @@
       "logo": "",
       "contentLanguage": [
         "en"
-      ]
-    },
-    {
-      "id": "bdix-fh",
-      "name": "FlixHub FTP.",
-      "description": "BDIX • 1080p • Mainstream • Regional",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/bdix-fh.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8",
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "bn"
       ]
     },
     {
@@ -3847,28 +3592,6 @@
       ]
     },
     {
-      "id": "anime-sama",
-      "name": "🐍 Anime-Sama",
-      "description": "Watch AnimeSama France",
-      "version": "1.1.27",
-      "author": "Gowaru",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/anime-sama.js",
-      "enabled": true,
-      "hasSettings": true,
-      "formats": [
-        "mp4",
-        "mkv"
-      ],
-      "logo": "https://i.postimg.cc/tgYt2pYG/animesama.png",
-      "contentLanguage": [
-        "fr"
-      ]
-    },
-    {
       "id": "allmovieland",
       "name": "AllMovieLand",
       "description": "AllMovieLand streaming provider with multi-language support",
@@ -4053,31 +3776,6 @@
       "contentLanguage": [
         "en",
         "es"
-      ]
-    },
-    {
-      "id": "einthusan",
-      "name": "Einthustan",
-      "description": "1080p Movies in Multi-Lang",
-      "version": "1.0.0",
-      "author": "✮☆[D3ADLY]☆✮",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/einthusan.js",
-      "enabled": true,
-      "hasSettings": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://i.postimg.cc/QCFYLyRR/einthusan.png",
-      "contentLanguage": [
-        "hi",
-        "ta",
-        "te",
-        "ba"
       ]
     },
     {
@@ -4731,54 +4429,6 @@
       ]
     },
     {
-      "id": "onlykdrama",
-      "name": "🫰 OnlyKDrama",
-      "description": "Asian Drama",
-      "version": "1.0.0",
-      "author": "Moiz Ahmed + Codex",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/onlykdrama.js",
-      "enabled": true,
-      "hasSettings": true,
-      "formats": [
-        "mp4",
-        "mkv",
-        "m3u8"
-      ],
-      "logo": "https://i.postimg.cc/dtX84Gqc/onlykdrama.jpg",
-      "contentLanguage": [
-        "ko"
-      ]
-    },
-    {
-      "id": "kisskh",
-      "name": "💋 Kisskh",
-      "description": "Streams Korean dramas and movies from onlykdrama.top",
-      "version": "1.0.0",
-      "author": "Michat88",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/kisskh.js",
-      "enabled": true,
-      "hasSettings": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://i.postimg.cc/2yLnTzPP/kisskh.jpg",
-      "contentLanguage": [
-        "ko",
-        "ch",
-        "ja",
-        "th"
-      ]
-    },
-    {
       "id": "mapple",
       "name": "Mapple",
       "description": "Mapple multi-hoster movies and TV streaming with PoW session verification and direct HLS streams",
@@ -4821,28 +4471,6 @@
       ]
     },
     {
-      "id": "dvdplay",
-      "name": "DVDPlay",
-      "description": "DVDPlay direct download links with HubCloud extraction",
-      "version": "1.0.2",
-      "author": "Nuvio Team",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/dvdplay.js",
-      "enabled": true,
-      "formats": [
-        "mkv"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=dvdplay.com&sz=128",
-      "contentLanguage": [
-        "mal",
-        "tam",
-        "hin"
-      ]
-    },
-    {
       "id": "yflix",
       "name": "YFlix",
       "description": "YFlix streaming",
@@ -4862,30 +4490,6 @@
       "logo": "https://yflix.to/assets/uploads/2f505f3de3c99889c1a72557f3e3714fc0c457b0.png",
       "contentLanguage": [
         "en"
-      ]
-    },
-    {
-      "id": "mallumv",
-      "name": "MalluMV",
-      "description": "MalluMV direct links with support for Tamil, Telugu, Hindi, Malayalam, and Kannada movies",
-      "version": "1.0.1",
-      "author": "Nuvio Team",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "providers/mallumv.js",
-      "enabled": true,
-      "formats": [
-        "mkv",
-        "mp4"
-      ],
-      "logo": "https://mallumv.life/favicon.ico",
-      "contentLanguage": [
-        "ta",
-        "te",
-        "hi",
-        "ml",
-        "kn"
       ]
     },
     {
@@ -4927,27 +4531,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=cinevibe.online&sz=128",
       "contentLanguage": [
         "en"
-      ]
-    },
-    {
-      "id": "mycima",
-      "name": "MyCima",
-      "description": "Arabic streaming provider with movies, series and anime",
-      "version": "1.0.0",
-      "author": "Nuvio Team",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/mycima.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=wecima.show&sz=128",
-      "contentLanguage": [
-        "ar"
       ]
     },
     {
@@ -5077,27 +4660,6 @@
       ]
     },
     {
-      "id": "hdfilme",
-      "name": "HDFilme",
-      "description": "German TV series & movies from hdfilme.win via meinecloud",
-      "version": "1.0.0",
-      "author": "krimek",
-      "supportedTypes": [
-        "movie",
-        "tv",
-        "series"
-      ],
-      "filename": "providers/hdfilme.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://hdfilme.win/templates/hdfilme/images/logo-hdfilme.svg",
-      "contentLanguage": [
-        "de"
-      ]
-    },
-    {
       "id": "brellor",
       "name": "Brellor.",
       "description": "Internet Archive • Classic/Vintage",
@@ -5115,54 +4677,6 @@
       "logo": "",
       "contentLanguage": [
         "en"
-      ]
-    },
-    {
-      "id": "bdix-cf",
-      "name": "Circle FTP.",
-      "description": "BDIX • 1080p • Mainstream • Regional",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/bdix-cf.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8",
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "bn"
-      ]
-    },
-    {
-      "id": "bdix-df",
-      "name": "DhakaFlix FTP.",
-      "description": "BDIX • Up-to 2160p • Mainstream • Regional",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/bdix-df.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8",
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "bn"
       ]
     },
     {
@@ -5226,30 +4740,6 @@
       "logo": "",
       "contentLanguage": [
         "en"
-      ]
-    },
-    {
-      "id": "bdix-fh",
-      "name": "FlixHub FTP.",
-      "description": "BDIX • 1080p • Mainstream • Regional",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/bdix-fh.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8",
-        "mkv"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "bn"
       ]
     },
     {
