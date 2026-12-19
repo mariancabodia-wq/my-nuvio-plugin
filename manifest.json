@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "name": "My Custom Nuvio Repo",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "Personal merged & deduplicated Nuvio plugin repo",
   "providers": [
     {
@@ -123,36 +123,6 @@
       "tags": [
         "Nuvio",
         "4K",
-        "Hindi",
-        "MP4",
-        "M3U8"
-      ]
-    },
-    {
-      "id": "castle",
-      "name": "Castle",
-      "description": "Multi Lang provider",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/castle.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://static.hbayy.com/simple-blog-13/prod/_nuxt/big-logo.DESZ4mBj.png",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "category": "general",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
         "Hindi",
         "MP4",
         "M3U8"
@@ -338,38 +308,6 @@
       ]
     },
     {
-      "id": "reanime",
-      "name": "Reanime",
-      "description": "Reanime stream provider",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "anime",
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/reanime.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=reanime.to&sz=128",
-      "contentLanguage": [
-        "ja",
-        "en"
-      ],
-      "category": "anime",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
-        "Anime",
-        "Subtitles",
-        "MP4",
-        "M3U8"
-      ]
-    },
-    {
       "id": "animeworld",
       "name": "AnimeWorld",
       "description": "AnimeWorld stream provider",
@@ -431,36 +369,6 @@
         "Subtitles",
         "Hindi",
         "MP4",
-        "M3U8"
-      ]
-    },
-    {
-      "id": "anizen",
-      "name": "AniZen",
-      "description": "AniZen stream provider",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "anime",
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/anizen.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=anizen.tr&sz=128",
-      "contentLanguage": [
-        "ja",
-        "en"
-      ],
-      "category": "anime",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
-        "Anime",
-        "Subtitles",
         "M3U8"
       ]
     },
@@ -584,70 +492,6 @@
         "Anime",
         "Sub",
         "Dub",
-        "M3U8"
-      ]
-    },
-    {
-      "id": "rogmovies",
-      "name": "RogMovies",
-      "description": "RogMovies Bollywood, Hollywood & Dual-Audio direct links",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/rogmovies.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=rogmovies.boats&sz=128",
-      "contentLanguage": [
-        "hi",
-        "en"
-      ],
-      "category": "general",
-      "maxResolution": "4K",
-      "tags": [
-        "Nuvio",
-        "4K",
-        "Hindi",
-        "MP4",
-        "M3U8"
-      ]
-    },
-    {
-      "id": "gokuhd",
-      "name": "GokuHD",
-      "description": "GokuHD Hindi dubbed anime, movies & series direct links",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/gokuhd.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=gokuhd.my&sz=128",
-      "contentLanguage": [
-        "hi",
-        "en",
-        "ja"
-      ],
-      "category": "anime",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
-        "Anime",
-        "Subtitles",
-        "Hindi",
-        "MP4",
         "M3U8"
       ]
     },
@@ -943,32 +787,6 @@
       "contentLanguage": [
         "en",
         "ja"
-      ]
-    },
-    {
-      "id": "movieblast",
-      "name": "MovieBlast",
-      "description": "MovieBlast - Hindi, Tamil, Telugu & English Movies/Series with multi-quality streams",
-      "version": "1.0.0",
-      "author": "Nuvio Team",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/movieblast.js",
-      "enabled": true,
-      "hasSettings": true,
-      "formats": [
-        "mp4",
-        "mkv",
-        "m3u8"
-      ],
-      "logo": "https://i.postimg.cc/qqkLSyhN/movieblast.png",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "ta",
-        "te"
       ]
     },
     {
@@ -1523,26 +1341,6 @@
       ]
     },
     {
-      "id": "fendrix",
-      "name": "Fendrix.",
-      "description": "Cinejoy • Up-to 2160p • Mainstream",
-      "version": "1.6.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/fendrix.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
       "id": "fyndra",
       "name": "Fyndra.",
       "description": "FshareTV • Vintage Movies",
@@ -1561,32 +1359,6 @@
       "logo": "",
       "contentLanguage": [
         "en"
-      ]
-    },
-    {
-      "id": "ilvyrel",
-      "name": "Ilvyrel.",
-      "description": "ToonWorld4All • Multi Dub • Anime",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ilvyrel.js",
-      "enabled": true,
-      "formats": [
-        "mkv",
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "ja",
-        "hi",
-        "te",
-        "ta"
       ]
     },
     {
@@ -1838,28 +1610,6 @@
       ]
     },
     {
-      "id": "tyvrel",
-      "name": "Tyvrel.",
-      "description": "Nxsha • 1080p • Mainstream",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/tyvrel.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ]
-    },
-    {
       "id": "vitrix",
       "name": "Vitrix.",
       "description": "AniLight • Sub/Dub • Anime",
@@ -1926,28 +1676,6 @@
         "en"
       ],
       "hasSettings": true
-    },
-    {
-      "id": "wrenok",
-      "name": "Wrenok.",
-      "description": "Purstream • French & English",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/wrenok.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "fr"
-      ]
     },
     {
       "id": "xandril",
@@ -2185,36 +1913,6 @@
       ]
     },
     {
-      "id": "castle",
-      "name": "Castle",
-      "description": "Multi Lang provider",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/castle.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://static.hbayy.com/simple-blog-13/prod/_nuxt/big-logo.DESZ4mBj.png",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "category": "general",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
-        "Hindi",
-        "MP4",
-        "M3U8"
-      ]
-    },
-    {
       "id": "anizone",
       "name": "AniZone",
       "description": "AniZone high-quality anime streaming with multi-audio and soft subtitles",
@@ -2394,38 +2092,6 @@
       ]
     },
     {
-      "id": "reanime",
-      "name": "Reanime",
-      "description": "Reanime stream provider",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "anime",
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/reanime.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=reanime.to&sz=128",
-      "contentLanguage": [
-        "ja",
-        "en"
-      ],
-      "category": "anime",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
-        "Anime",
-        "Subtitles",
-        "MP4",
-        "M3U8"
-      ]
-    },
-    {
       "id": "animeworld",
       "name": "AnimeWorld",
       "description": "AnimeWorld stream provider",
@@ -2487,36 +2153,6 @@
         "Subtitles",
         "Hindi",
         "MP4",
-        "M3U8"
-      ]
-    },
-    {
-      "id": "anizen",
-      "name": "AniZen",
-      "description": "AniZen stream provider",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "anime",
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/anizen.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=anizen.tr&sz=128",
-      "contentLanguage": [
-        "ja",
-        "en"
-      ],
-      "category": "anime",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
-        "Anime",
-        "Subtitles",
         "M3U8"
       ]
     },
@@ -2640,70 +2276,6 @@
         "Anime",
         "Sub",
         "Dub",
-        "M3U8"
-      ]
-    },
-    {
-      "id": "rogmovies",
-      "name": "RogMovies",
-      "description": "RogMovies Bollywood, Hollywood & Dual-Audio direct links",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/rogmovies.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=rogmovies.boats&sz=128",
-      "contentLanguage": [
-        "hi",
-        "en"
-      ],
-      "category": "general",
-      "maxResolution": "4K",
-      "tags": [
-        "Nuvio",
-        "4K",
-        "Hindi",
-        "MP4",
-        "M3U8"
-      ]
-    },
-    {
-      "id": "gokuhd",
-      "name": "GokuHD",
-      "description": "GokuHD Hindi dubbed anime, movies & series direct links",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/gokuhd.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=gokuhd.my&sz=128",
-      "contentLanguage": [
-        "hi",
-        "en",
-        "ja"
-      ],
-      "category": "anime",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
-        "Anime",
-        "Subtitles",
-        "Hindi",
-        "MP4",
         "M3U8"
       ]
     },
@@ -2999,32 +2571,6 @@
       "contentLanguage": [
         "en",
         "ja"
-      ]
-    },
-    {
-      "id": "movieblast",
-      "name": "MovieBlast",
-      "description": "MovieBlast - Hindi, Tamil, Telugu & English Movies/Series with multi-quality streams",
-      "version": "1.0.0",
-      "author": "Nuvio Team",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/movieblast.js",
-      "enabled": true,
-      "hasSettings": true,
-      "formats": [
-        "mp4",
-        "mkv",
-        "m3u8"
-      ],
-      "logo": "https://i.postimg.cc/qqkLSyhN/movieblast.png",
-      "contentLanguage": [
-        "en",
-        "hi",
-        "ta",
-        "te"
       ]
     },
     {
@@ -3579,26 +3125,6 @@
       ]
     },
     {
-      "id": "fendrix",
-      "name": "Fendrix.",
-      "description": "Cinejoy • Up-to 2160p • Mainstream",
-      "version": "1.6.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/fendrix.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
       "id": "fyndra",
       "name": "Fyndra.",
       "description": "FshareTV • Vintage Movies",
@@ -3617,32 +3143,6 @@
       "logo": "",
       "contentLanguage": [
         "en"
-      ]
-    },
-    {
-      "id": "ilvyrel",
-      "name": "Ilvyrel.",
-      "description": "ToonWorld4All • Multi Dub • Anime",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ilvyrel.js",
-      "enabled": true,
-      "formats": [
-        "mkv",
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "ja",
-        "hi",
-        "te",
-        "ta"
       ]
     },
     {
@@ -3894,28 +3394,6 @@
       ]
     },
     {
-      "id": "tyvrel",
-      "name": "Tyvrel.",
-      "description": "Nxsha • 1080p • Mainstream",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/tyvrel.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ]
-    },
-    {
       "id": "vitrix",
       "name": "Vitrix.",
       "description": "AniLight • Sub/Dub • Anime",
@@ -3982,28 +3460,6 @@
         "en"
       ],
       "hasSettings": true
-    },
-    {
-      "id": "wrenok",
-      "name": "Wrenok.",
-      "description": "Purstream • French & English",
-      "version": "1.1.0",
-      "author": "Eclipsia",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/wrenok.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "fr"
-      ]
     },
     {
       "id": "xandril",
