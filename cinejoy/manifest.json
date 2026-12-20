@@ -1,13 +1,13 @@
 {
-  "name": "Cinejoy (Direct 4K)",
-  "version": "1.0.1",
-  "description": "Direct cinejoy.pk sealed gateway (Light 4K HEVC, Polaris, Nebula) — no PenguPlay",
+  "name": "Cinejoy Direct",
+  "version": "1.1.0",
+  "description": "Direct cinejoy.pk sealed gateway (HLS metadata, 4K HEVC + 1080p H.264)",
   "scrapers": [
     {
       "id": "cinejoy-direct",
-      "name": "Cinejoy (Direct 4K)",
-      "description": "Direct cinejoy.pk sealed gateway (Light/Lisbon 4K HEVC, Polaris, Nebula) — no PenguPlay",
-      "version": "1.0.1",
+      "name": "Cinejoy Direct",
+      "description": "Direct cinejoy.pk streams with parsed HLS codec, bitrate, fps & HDR tags",
+      "version": "1.1.0",
       "author": "mariancabodia-wq",
       "supportedTypes": [
         "movie",

@@ -412,19 +412,155 @@
     throw lastErr || new Error("gateway failed");
   }
 
-  async function probePlaylist(url) {
-    var r = await fetch(url, { headers: PLAY_HEADERS });
-    if (!r.ok) return { ok: false, maxH: 0, hevc: false };
-    var txt = await r.text();
-    if (txt.indexOf("#EXTM3U") === -1) return { ok: false, maxH: 0, hevc: false };
-    var maxH = 0, m;
-    var reRes = /RESOLUTION=(\d+)x(\d+)/g;
-    while ((m = reRes.exec(txt)) !== null) {
-      var h = parseInt(m[2], 10);
-      if (h > maxH) maxH = h;
+  function resolveUrl(rel, base) {
+    if (!rel) return "";
+    if (/^https?:\/\//i.test(rel)) return rel;
+    if (rel.indexOf("//") === 0) {
+      var pm = base.match(/^(https?:)/i);
+      return (pm ? pm[1] : "https:") + rel;
     }
-    var hevc = /hvc1|hev1/i.test(txt);
-    return { ok: true, maxH: maxH, hevc: hevc };
+    var om = base.match(/^(https?:\/\/[^\/?#]+)/i);
+    if (!om) return rel;
+    if (rel.charAt(0) === "/") return om[1] + rel;
+    var path = base.replace(/[?#].*$/, "");
+    var dir = path.substring(0, path.lastIndexOf("/") + 1);
+    var parts = (dir.substring(om[1].length) + rel).split("/");
+    var stack = [];
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p || p === ".") continue;
+      if (p === "..") stack.pop();
+      else stack.push(p);
+    }
+    return om[1] + "/" + stack.join("/");
+  }
+
+  function parseAttrs(str) {
+    var out = {}, re = /([A-Z0-9-]+)=("[^"]*"|[^,]*)/g, m;
+    while ((m = re.exec(str)) !== null) {
+      var v = m[2];
+      if (v.charAt(0) === '"' && v.charAt(v.length - 1) === '"') v = v.slice(1, -1);
+      out[m[1]] = v;
+    }
+    return out;
+  }
+
+  function parseMaster(txt, masterUrl) {
+    var lines = txt.split(/\r?\n/);
+    var variants = [];
+    var hasDemuxedAudio = false;
+    var audioChannels = "";
+    var mediaSubs = 0;
+
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (line.indexOf("#EXT-X-MEDIA:") === 0) {
+        var ma = parseAttrs(line.substring(13));
+        if (ma.TYPE === "AUDIO") {
+          if (ma.URI) hasDemuxedAudio = true;
+          if (!audioChannels && ma.CHANNELS) audioChannels = ma.CHANNELS;
+        } else if (ma.TYPE === "SUBTITLES") {
+          mediaSubs++;
+        }
+      } else if (line.indexOf("#EXT-X-STREAM-INF:") === 0) {
+        var a = parseAttrs(line.substring(18));
+        var next = "";
+        for (var j = i + 1; j < lines.length; j++) {
+          var cand = lines[j].trim();
+          if (cand && cand.charAt(0) !== "#") { next = cand; i = j; break; }
+        }
+        if (!next) continue;
+        var w = 0, h = 0;
+        if (a.RESOLUTION) {
+          var rm = a.RESOLUTION.match(/(\d+)x(\d+)/);
+          if (rm) { w = parseInt(rm[1], 10); h = parseInt(rm[2], 10); }
+        }
+        variants.push({
+          url: resolveUrl(next, masterUrl),
+          w: w,
+          h: h,
+          bw: parseInt(a["AVERAGE-BANDWIDTH"] || a.BANDWIDTH || "0", 10) || 0,
+          fps: parseFloat(a["FRAME-RATE"] || "0") || 0,
+          codecs: a.CODECS || "",
+          suppCodecs: a["SUPPLEMENTAL-CODECS"] || "",
+          videoRange: (a["VIDEO-RANGE"] || "").toUpperCase(),
+          audioGroup: a.AUDIO || ""
+        });
+      }
+    }
+    return {
+      variants: variants,
+      hasDemuxedAudio: hasDemuxedAudio,
+      audioChannels: audioChannels,
+      mediaSubs: mediaSubs
+    };
+  }
+
+  function decodeMeta(v, url, audioChannels) {
+    var h = v ? v.h : 0;
+    var q = "Auto", res = "";
+    if (h >= 2160 || /2160p|4k/i.test(url)) { q = "4K"; res = "2160p"; }
+    else if (h >= 1080 || /1080p/i.test(url)) { q = "1080p"; res = "1080p"; }
+    else if (h >= 720 || /720p/i.test(url)) { q = "720p"; res = "720p"; }
+    else if (h > 0) { q = h + "p"; res = h + "p"; }
+
+    var codecs = v ? v.codecs : "";
+    var supp = v ? v.suppCodecs : "";
+    var vr = v ? v.videoRange : "";
+
+    var vCodec = "", is10Bit = false, isDV = false;
+    if (/dvh1|dvhe/i.test(codecs) || /dvh1|dvhe/i.test(supp)) {
+      isDV = true;
+      vCodec = /hvc1|hev1/i.test(codecs) ? "HEVC" : "DV";
+      is10Bit = /(?:hvc1|hev1)\.2\./i.test(codecs);
+    } else if (/hvc1|hev1/i.test(codecs)) {
+      vCodec = "HEVC";
+      is10Bit = /(?:hvc1|hev1)\.2\./i.test(codecs);
+    } else if (/av01/i.test(codecs)) {
+      vCodec = "AV1";
+    } else if (/avc1/i.test(codecs)) {
+      vCodec = "H.264";
+    }
+
+    var hdr = "";
+    if (isDV) hdr = "Dolby Vision";
+    else if (vr === "PQ") hdr = "HDR10";
+    else if (vr === "HLG") hdr = "HLG";
+    else if (vr === "SDR") hdr = "SDR";
+
+    var aCodec = "";
+    if (/ec-3|eac3/i.test(codecs)) aCodec = "DD+";
+    else if (/ac-3/i.test(codecs)) aCodec = "DD";
+    else if (/opus/i.test(codecs)) aCodec = "Opus";
+    else if (/flac/i.test(codecs)) aCodec = "FLAC";
+    else if (/mp4a\.40\.5/i.test(codecs)) aCodec = "HE-AAC";
+    else if (/mp4a/i.test(codecs)) aCodec = "AAC";
+
+    var ch = "";
+    if (audioChannels) {
+      if (/\/JOC/i.test(audioChannels)) ch = "Atmos";
+      else if (audioChannels === "8") ch = "7.1";
+      else if (audioChannels === "6") ch = "5.1";
+      else if (audioChannels === "2") ch = "2.0";
+      else if (audioChannels === "1") ch = "1.0";
+    }
+
+    var mbps = (v && v.bw > 0) ? (v.bw / 1000000).toFixed(1) + " Mbps" : "";
+    var fps = (v && v.fps > 0)
+      ? (Math.abs(v.fps - Math.round(v.fps)) < 0.05 ? String(Math.round(v.fps)) : v.fps.toFixed(3)) + " fps"
+      : "";
+
+    var line1 = [res || q, mbps, "HLS"].filter(Boolean).join(" • ");
+    var line2 = [vCodec, is10Bit ? "10-bit" : "", hdr, fps, aCodec, ch].filter(Boolean).join(" • ");
+
+    return {
+      q: q,
+      res: res,
+      vCodec: vCodec,
+      hdr: hdr,
+      line1: line1,
+      line2: line2
+    };
   }
 
   function qualityRank(q) {
@@ -434,17 +570,41 @@
     return 100;
   }
 
+  function buildStream(server, suffix, url, meta, subs, score) {
+    var lines = [meta.line1, meta.line2];
+    if (subs.length) lines.push(subs.length + (subs.length === 1 ? " subtitle" : " subtitles"));
+    var desc = lines.filter(Boolean).join("\n");
+    var label = "Cinejoy · " + server + " " + meta.q + (suffix ? " " + suffix : "");
+    return {
+      _score: score,
+      name: label,
+      description: desc,
+      title: label + "\n" + desc,
+      url: url,
+      quality: meta.q,
+      headers: PLAY_HEADERS,
+      subtitles: subs
+    };
+  }
+
   async function resolveServer(server, path, payload, idx) {
     try {
       var res = await sealedPost("/" + server + path, payload);
       var st = res && res.data && res.data.stream && res.data.stream[0];
-      if (!st || !st.playlist) return null;
-      var info = await probePlaylist(st.playlist);
-      if (!info.ok) return null;
-      var q = "Auto";
-      if (info.maxH >= 2160 || /2160p|4k/i.test(st.playlist)) q = "4K";
-      else if (info.maxH >= 1080 || /1080p/i.test(st.playlist)) q = "1080p";
-      else if (info.maxH >= 720 || /720p/i.test(st.playlist)) q = "720p";
+      if (!st || !st.playlist) {
+        if (res && res.data && res.data.error) console.log("[cinejoy] " + server + ": " + res.data.error);
+        return [];
+      }
+      var r = await fetch(st.playlist, { headers: PLAY_HEADERS });
+      if (!r.ok) {
+        console.log("[cinejoy] " + server + " m3u HTTP " + r.status);
+        return [];
+      }
+      var txt = await r.text();
+      if (txt.indexOf("#EXTM3U") === -1) {
+        console.log("[cinejoy] " + server + " non-M3U");
+        return [];
+      }
 
       var subs = [];
       if (Array.isArray(st.captions)) {
@@ -453,19 +613,37 @@
           if (c && c.url) subs.push({ url: c.url, lang: c.id || c.lang || c.language || c.label || "en" });
         }
       }
-      var tag = q + (info.hevc ? " HEVC" : "");
-      return {
-        _score: qualityRank(q) + (SERVERS.length - idx),
-        name: "Cinejoy · " + server + " " + q,
-        title: "Cinejoy · " + server + " (" + tag + ")" + (subs.length ? " · " + subs.length + " subs" : ""),
-        url: st.playlist,
-        quality: q,
-        headers: PLAY_HEADERS,
-        subtitles: subs
-      };
+
+      var parsed = parseMaster(txt, st.playlist);
+      var best = null, best1080Avc = null;
+      for (var k = 0; k < parsed.variants.length; k++) {
+        var v = parsed.variants[k];
+        if (!best || v.h > best.h || (v.h === best.h && v.bw > best.bw)) best = v;
+        if (v.h >= 1000 && v.h <= 1200 && /avc1/i.test(v.codecs) && (!best1080Avc || v.bw > best1080Avc.bw)) {
+          best1080Avc = v;
+        }
+      }
+
+      var out = [];
+      var bestMeta = decodeMeta(best, st.playlist, parsed.audioChannels);
+      out.push(buildStream(server, "", st.playlist, bestMeta, subs, qualityRank(bestMeta.q) + (SERVERS.length - idx) * 2));
+
+      // Separate muxed 1080p H.264 option (avoids c2.qti.hevc.decoder issues when present)
+      if (
+        best && best.h >= 2160 &&
+        best1080Avc &&
+        best1080Avc.url !== st.playlist &&
+        !parsed.hasDemuxedAudio &&
+        /mp4a|ac-3|ec-3|opus/i.test(best1080Avc.codecs)
+      ) {
+        var avcMeta = decodeMeta(best1080Avc, best1080Avc.url, parsed.audioChannels);
+        out.push(buildStream(server, "(H.264)", best1080Avc.url, avcMeta, subs, qualityRank(avcMeta.q) + (SERVERS.length - idx) * 2 - 1));
+      }
+
+      return out;
     } catch (e) {
       console.log("[cinejoy] " + server + " err: " + (e && e.message));
-      return null;
+      return [];
     }
   }
 
@@ -477,10 +655,13 @@
       ? { tmdb: String(tmdbId), season: String(season), episode: String(episode) }
       : { tmdb: String(tmdbId) };
 
-    var tasks = SERVERS.map(function (srv, idx) {
+    var groups = await Promise.all(SERVERS.map(function (srv, idx) {
       return resolveServer(srv, path, payload, idx);
-    });
-    var results = (await Promise.all(tasks)).filter(Boolean);
+    }));
+    var results = [];
+    for (var i = 0; i < groups.length; i++) {
+      for (var j = 0; j < groups[i].length; j++) results.push(groups[i][j]);
+    }
     results.sort(function (a, b) { return b._score - a._score; });
     return results.map(function (x) { delete x._score; return x; });
   }
