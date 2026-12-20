@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "name": "My Custom Nuvio Repo",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "description": "Personal merged & deduplicated Nuvio plugin repo",
   "providers": [
     {
@@ -1782,6 +1782,26 @@
         "mp4"
       ],
       "logo": "https://4khdhub.one/favicon.ico",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "vidbolt",
+      "name": "VidBolt",
+      "description": "1080p HLS; HLS içinde 10 dilde ses + 5 altyazı",
+      "version": "1.0.6",
+      "author": "justemir84",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vidbolt.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=vidbolt.xyz&sz=128",
       "contentLanguage": [
         "en"
       ]
