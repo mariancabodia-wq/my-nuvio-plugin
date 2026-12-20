@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "name": "My Custom Nuvio Repo",
-  "version": "1.5.7",
+  "version": "1.5.8",
   "description": "Personal merged & deduplicated Nuvio plugin repo",
   "providers": [
     {
@@ -1784,6 +1784,35 @@
       "logo": "https://4khdhub.one/favicon.ico",
       "contentLanguage": [
         "en"
+      ]
+    },
+    {
+      "id": "cinejoy-direct",
+      "name": "Cinejoy Direct",
+      "description": "Direct cinejoy.pk streams with parsed HLS codec, bitrate, fps & HDR tags",
+      "version": "1.1.1",
+      "author": "mariancabodia-wq",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinejoy.js",
+      "enabled": true,
+      "formats": [
+        "hls",
+        "m3u8"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cinejoy.pk&sz=128",
+      "contentLanguage": [
+        "en"
+      ],
+      "category": "general",
+      "maxResolution": "4K",
+      "tags": [
+        "HEVC",
+        "HDR10",
+        "HLS",
+        "Subtitles"
       ]
     }
   ],
@@ -3568,6 +3597,35 @@
       "logo": "https://4khdhub.one/favicon.ico",
       "contentLanguage": [
         "en"
+      ]
+    },
+    {
+      "id": "cinejoy-direct",
+      "name": "Cinejoy Direct",
+      "description": "Direct cinejoy.pk streams with parsed HLS codec, bitrate, fps & HDR tags",
+      "version": "1.1.1",
+      "author": "mariancabodia-wq",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinejoy.js",
+      "enabled": true,
+      "formats": [
+        "hls",
+        "m3u8"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cinejoy.pk&sz=128",
+      "contentLanguage": [
+        "en"
+      ],
+      "category": "general",
+      "maxResolution": "4K",
+      "tags": [
+        "HEVC",
+        "HDR10",
+        "HLS",
+        "Subtitles"
       ]
     }
   ]
