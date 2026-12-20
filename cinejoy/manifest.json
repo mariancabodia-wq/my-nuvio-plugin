@@ -1,13 +1,13 @@
 {
   "name": "Cinejoy Direct",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Direct cinejoy.pk sealed gateway (HLS metadata, 4K HEVC + 1080p H.264)",
   "scrapers": [
     {
       "id": "cinejoy-direct",
       "name": "Cinejoy Direct",
       "description": "Direct cinejoy.pk streams with parsed HLS codec, bitrate, fps & HDR tags",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "mariancabodia-wq",
       "supportedTypes": [
         "movie",

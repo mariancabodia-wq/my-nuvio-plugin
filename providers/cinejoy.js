@@ -574,14 +574,15 @@
     var lines = [meta.line1, meta.line2];
     if (subs.length) lines.push(subs.length + (subs.length === 1 ? " subtitle" : " subtitles"));
     var desc = lines.filter(Boolean).join("\n");
-    var label = "Cinejoy · " + server + " " + meta.q + (suffix ? " " + suffix : "");
+    var tags = [meta.q, meta.vCodec, meta.hdr].filter(Boolean).join(" • ");
+    var label = "Cinejoy · " + server + " " + tags + (suffix ? " " + suffix : "");
     return {
       _score: score,
       name: label,
       description: desc,
-      title: label + "\n" + desc,
+      title: label + (desc ? "\n" + desc : ""),
       url: url,
-      quality: meta.q,
+      quality: desc || meta.q,
       headers: PLAY_HEADERS,
       subtitles: subs
     };
