@@ -1,12 +1,13 @@
 {
   "name": "Cinejoy (Direct 4K)",
-  "version": "1.0.0",
-  "providers": [
+  "version": "1.0.1",
+  "description": "Direct cinejoy.pk sealed gateway (Light 4K HEVC, Polaris, Nebula) — no PenguPlay",
+  "scrapers": [
     {
       "id": "cinejoy-direct",
       "name": "Cinejoy (Direct 4K)",
       "description": "Direct cinejoy.pk sealed gateway (Light/Lisbon 4K HEVC, Polaris, Nebula) — no PenguPlay",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "mariancabodia-wq",
       "supportedTypes": [
         "movie",
@@ -15,6 +16,7 @@
       "filename": "providers/cinejoy.js",
       "enabled": true,
       "formats": [
+        "hls",
         "m3u8"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cinejoy.pk&sz=128",
