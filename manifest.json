@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "name": "My Custom Nuvio Repo",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "description": "Personal merged & deduplicated Nuvio plugin repo",
   "providers": [
     {
@@ -1787,9 +1787,9 @@
       ]
     },
     {
-      "id": "vidbolt",
-      "name": "VidBolt",
-      "description": "1080p HLS; HLS içinde 10 dilde ses + 5 altyazı",
+      "id": "vidbolt-orion",
+      "name": "VidBolt (Custom)",
+      "description": "VidBolt multi-server provider (Orion 4K, multi-audio HLS)",
       "version": "1.0.6",
       "author": "justemir84",
       "supportedTypes": [
