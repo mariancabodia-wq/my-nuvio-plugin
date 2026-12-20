@@ -1,36 +1,9 @@
 {
   "manifestVersion": 1,
   "name": "My Custom Nuvio Repo",
-  "version": "1.5.6",
+  "version": "1.5.7",
   "description": "Personal merged & deduplicated Nuvio plugin repo",
   "providers": [
-    {
-      "id": "vidbolt-orion",
-      "name": "VidBolt (Custom)",
-      "description": "VidBolt multi-server provider (Orion 4K, multi-audio HLS)",
-      "version": "1.0.6",
-      "author": "justemir84",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/vidbolt-orion.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=vidbolt.xyz&sz=128",
-      "contentLanguage": [
-        "en"
-      ],
-      "category": "general",
-      "maxResolution": "4K",
-      "tags": [
-        "4K",
-        "Multi-Audio",
-        "HLS"
-      ]
-    },
     {
       "id": "moviesdrive",
       "name": "MoviesDrive",
